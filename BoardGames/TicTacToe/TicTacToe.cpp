@@ -1,7 +1,7 @@
 #include <iostream>
 #include <string>
-#include "clearScreen.hpp"
-#include "safeInput.hpp"
+#include "../../utils/clearScreen.hpp"
+#include "../../utils/safeInput.hpp"
 #include "TicTacToe.hpp"
 
 namespace TicTacToeGame {

@@ -7,7 +7,7 @@
 class Game{
     private:
         static constexpr int CELL_SIZE=20;
-        static constexpr double MOVE_INTERVAL=0.15;
+        static constexpr double MOVE_INTERVAL=0.20;
 
         Ground ground;
         Snake snake;

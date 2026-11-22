@@ -52,7 +52,6 @@ void Game::update(){
 
     lastMoveTime=currentTime;
 
-    snake.move();
 
     const Position& head=snake.getBody().front();
 
@@ -74,6 +73,10 @@ void Game::update(){
             gameOver=true;
         }
     }
+    //moving the snake without growing the size
+    else{
+        snake.move();
+    }
 
 
     //check for collision of snake with itself
@@ -82,6 +85,7 @@ void Game::update(){
     }
 }
 
+//visual rendering of the ground, snake and food
 void Game::draw(){
     BeginDrawing();
 

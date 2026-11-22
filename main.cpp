@@ -3,7 +3,7 @@
 #include "BoardGames/TicTacToe/TicTacToe.hpp"
 #include "BoardGames/ConnectFour/ConnectFour.hpp"
 #include "ArcadeGames/Snake/Game.hpp"
-#include "safeInput.hpp"
+#include "utils/safeInput.hpp"
 
 using namespace ConnectFourGame;
 using namespace TicTacToeGame;

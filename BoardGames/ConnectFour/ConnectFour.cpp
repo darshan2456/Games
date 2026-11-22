@@ -2,8 +2,8 @@
 #include <string>
 #include "ConnectFour.hpp"
 #include "Player.hpp"
-#include "clearScreen.hpp"
-#include "safeInput.hpp"
+#include "../../utils/clearScreen.hpp"
+#include "../../utils/safeInput.hpp"
 
 namespace ConnectFourGame {
 

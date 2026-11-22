@@ -9,7 +9,7 @@ endif
 CC=g++
 
 SRCS=$(wildcard ./*.cpp  BoardGames/TicTacToe/*.cpp  BoardGames/ConnectFour/*.cpp utils/*.cpp ArcadeGames/Snake/*.cpp)
-HEADERS= -IBoardGames/TicTacToe -IBoardGames/ConnectFour -IArcadeGames/Snake -Iutils
+HEADERS=$(wildcard BoardGames/TicTacToe/*.hpp BoardGames/ConnectFour/*.hpp ArcadeGames/Snake/*.hpp utils/*.hpp)
 
 RAYLIB_FLAGS=-I/usr/local/include -L/usr/local/lib
 RAYLIB_LIBS=-lraylib -lGL -lm -lpthread -ldl -lrt -lX11
@@ -19,7 +19,7 @@ TARGET=game
 
 all: $(TARGET)
 
-$(TARGET) : $(SRCS)
+$(TARGET) : $(SRCS) $(HEADERS)
 	$(CC) $(HEADERS) $(SRCS) -o $(TARGET)$(EXE) $(RAYLIB_FLAGS) $(RAYLIB_LIBS)
 
 run: $(TARGET)
