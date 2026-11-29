@@ -3,6 +3,9 @@
 #include "Position.hpp"
 #include <deque>
 
+namespace SnakeGame {
+
+
 enum class Direction {
     UP,
     DOWN,
@@ -24,3 +27,6 @@ class Snake{
 
         const std::deque<Position>& getBody() const;
 };
+
+
+}

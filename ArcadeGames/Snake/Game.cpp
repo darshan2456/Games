@@ -2,6 +2,9 @@
 #include "raylib.h"
 #include <cstddef>
 
+namespace SnakeGame {
+
+
 Game::Game() : ground(40,30), snake(), gameOver(false), score(0), lastMoveTime(0.0){
     ground.spawnFood(snake.getBody());
 }
@@ -117,4 +120,7 @@ void Game::draw(){
     }
 
     EndDrawing();
+}
+
+
 }

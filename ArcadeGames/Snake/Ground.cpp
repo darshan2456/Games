@@ -5,6 +5,9 @@
 #include <stdexcept>
 #include <vector>
 
+namespace SnakeGame {
+
+
 Ground::Ground(int columns, int rows)
     : columns(columns), rows(rows), food{0, 0}, rng(std::random_device{}()) {
 
@@ -69,4 +72,7 @@ int Ground::getColumns() const {
 
 int Ground::getRows() const {
     return rows;
+}
+
+
 }

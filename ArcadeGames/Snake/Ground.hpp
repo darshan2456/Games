@@ -6,6 +6,8 @@
 #include <random>
 
 
+namespace SnakeGame {
+
 class Ground{
     private:
         int columns;
@@ -25,3 +27,6 @@ class Ground{
 
         bool isInside(Position position) const;
 };
+
+
+}

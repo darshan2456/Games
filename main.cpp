@@ -3,10 +3,12 @@
 #include "BoardGames/TicTacToe/TicTacToe.hpp"
 #include "BoardGames/ConnectFour/ConnectFour.hpp"
 #include "ArcadeGames/Snake/Game.hpp"
+#include "ArcadeGames/Tetris/Tetris.hpp"
 #include "utils/safeInput.hpp"
 
 using namespace ConnectFourGame;
 using namespace TicTacToeGame;
+using namespace SnakeGame;
 
 int main() {
 
@@ -21,10 +23,11 @@ int main() {
             "Press '1' to play Tic Tac Toe\n"
             "Press '2' to play Connect Four\n"
             "Press 3 to play Snake\n"
+            "Press 4 to play Tetris\n"
             "Press '-1' to exit\n"
             "Enter here:- ",
             1,
-            3
+            4
         );
 
         if (game_status == INPUT_EXIT_SIGNAL ||
@@ -53,6 +56,11 @@ int main() {
             case 3: {
                 Game game;
                 game.run();
+                break;
+            }
+
+            case 4: {
+                Tetris();
                 break;
             }
 

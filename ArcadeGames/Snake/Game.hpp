@@ -4,6 +4,8 @@
 #include "Ground.hpp"
 #include "Snake.hpp"
 
+namespace SnakeGame {
+
 class Game{
     private:
         static constexpr int CELL_SIZE=20;
@@ -26,3 +28,5 @@ class Game{
         Game();
         void run();
 };
+
+}

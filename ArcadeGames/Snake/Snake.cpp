@@ -3,6 +3,10 @@
 #include <cstddef>
 #include <deque>
 
+
+namespace SnakeGame {
+
+
 Snake::Snake(){
     reset();
 }
@@ -70,4 +74,7 @@ void Snake::reset(){
 
 const std::deque<Position>& Snake::getBody() const{
     return body;
+}
+
+
 }
