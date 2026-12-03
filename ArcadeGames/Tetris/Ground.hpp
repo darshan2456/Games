@@ -10,7 +10,7 @@ constexpr int GRID_HEIGHT=20;
 class Ground{
     private:
 
-        std::array<std::array<int, GRID_WIDTH>, GRID_HEIGHT> grid;
+        std::array<std::array<int, GRID_WIDTH>, GRID_HEIGHT> grid{};
 
 
     public:

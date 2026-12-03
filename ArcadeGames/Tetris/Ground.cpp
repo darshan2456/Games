@@ -37,7 +37,6 @@ void Ground::lockPiece(const Tetromino &piece){
         }
     }
 
-    clearCompletedRows();
 }
 
 int Ground::clearCompletedRows() {
