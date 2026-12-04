@@ -5,11 +5,13 @@
 #include "Types.hpp"
 #include <random>
 
+namespace TetrisGame {
+
 class Tetris{
     private:
 
-        static constexpr int CELL_SIZE = 25;
-        static constexpr double FALL_INTERVAL = 0.5;
+        static constexpr int CELL_SIZE = 20;
+        static constexpr double FALL_INTERVAL = 0.2;
 
         Ground ground;
 
@@ -33,3 +35,5 @@ class Tetris{
         Tetris();
         void run();
 };
+
+}

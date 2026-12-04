@@ -1,7 +1,8 @@
 #include "Tetris.hpp"
-#include "Types.hpp"
 #include <random>
 #include <raylib.h>
+
+namespace TetrisGame {
 
 Tetris::Tetris()
     : ground(), rng(std::random_device{}()), currentPiece(generatePiece()), gameOver(false), score(0), lastFallTime(0.0)
@@ -70,10 +71,15 @@ void Tetris::run(){
         if(IsKeyPressed(KEY_RIGHT)){
             tryMove(Direction::RIGHT);
         }
-
+        if(IsKeyPressed(KEY_A)){
+            tryMove(Direction::LEFT);
+        }
+        if(IsKeyPressed(KEY_D)){
+            tryMove(Direction::RIGHT);
+        }
         //update return true means tetromino locked onto the grid
         if(update()){
-            score+=clearCompletedRows()*100;
+            score+=ground.clearCompletedRows()*100;
 
             currentPiece = generatePiece();
 
@@ -83,14 +89,60 @@ void Tetris::run(){
             }
         }
 
-        BeginDrawing();
-
-        ClearBackground(BLACK);
-
         draw();
-
-        EndDrawing();
     }
 
     CloseWindow();
+}
+
+void Tetris::draw(){
+    BeginDrawing();
+
+    ClearBackground(BLACK);
+
+    const auto& grid = ground.getGrid();
+
+    DrawText(TextFormat("Score: %d", score), 10, 10, 20, WHITE);
+
+    //main rendering loop
+    for (int row = 0; row < GRID_HEIGHT; row++) {
+            for (int col = 0; col < GRID_WIDTH; col++) {
+
+                int x = col * CELL_SIZE;
+                int y = row * CELL_SIZE;
+
+                if (grid[row][col] != 0) {
+                    DrawRectangle(
+                        x, y,
+                        CELL_SIZE, CELL_SIZE,
+                        BLUE
+                    );
+                }
+
+                DrawRectangleLines(
+                    x, y,
+                    CELL_SIZE, CELL_SIZE,
+                    DARKGRAY
+                );
+            }
+        }
+
+    //rendering the currently falling tetromino
+    const auto positions = currentPiece.getAbsolutePositions();
+
+    for(const Position& block:positions){
+        if(block.y < 0){
+            continue;
+        }
+
+        //draw the falling blocks
+        DrawRectangle(block.x * CELL_SIZE, block.y * CELL_SIZE, CELL_SIZE, CELL_SIZE, YELLOW);
+        //draw boundary around the falling blocks
+        DrawRectangleLines(block.x * CELL_SIZE, block.y * CELL_SIZE, CELL_SIZE, CELL_SIZE, DARKGRAY);
+    }
+
+    EndDrawing();
+}
+
+
 }

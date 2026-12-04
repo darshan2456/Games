@@ -2,10 +2,12 @@
 
 #include "Types.hpp"
 #include "Tetromino.hpp"
+#include <array>
 
+namespace TetrisGame {
 
-constexpr int GRID_WIDTH=10;
-constexpr int GRID_HEIGHT=20;
+constexpr int GRID_WIDTH=30;
+constexpr int GRID_HEIGHT=30;
 
 class Ground{
     private:
@@ -22,4 +24,8 @@ class Ground{
 
         int clearCompletedRows();
 
+        const std::array<std::array<int, GRID_WIDTH>, GRID_HEIGHT>&  getGrid() const;
+
 };
+
+}

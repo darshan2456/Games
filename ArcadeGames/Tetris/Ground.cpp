@@ -1,6 +1,9 @@
 #include "Ground.hpp"
 #include "Types.hpp"
+#include <array>
 #include <iostream>
+
+namespace TetrisGame {
 
 Ground::Ground() = default;
 
@@ -69,4 +72,10 @@ int Ground::clearCompletedRows() {
     }
 
     return clearedRows;
+}
+
+const std::array<std::array<int, GRID_WIDTH>, GRID_HEIGHT>&  Ground::getGrid() const{
+    return grid;
+}
+
 }

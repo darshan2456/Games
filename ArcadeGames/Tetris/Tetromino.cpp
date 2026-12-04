@@ -2,6 +2,8 @@
 #include "Types.hpp"
 #include <array>
 
+namespace TetrisGame {
+
 Tetromino::Tetromino(ShapeType type)
     : type(type), origin{3, 0} {
 
@@ -87,4 +89,6 @@ std::array<Position, 4> Tetromino::getAbsolutePositions() const{
 
 ShapeType Tetromino::getType() const {
     return type;
+}
+
 }

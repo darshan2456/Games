@@ -5,6 +5,8 @@
 
 #include <array>
 
+namespace TetrisGame {
+
 class Tetromino {
 private:
     std::array<Position, 4> blocks;
@@ -20,3 +22,5 @@ public:
 
     ShapeType getType() const;
 };
+
+}

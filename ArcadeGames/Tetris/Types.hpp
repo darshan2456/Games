@@ -1,6 +1,8 @@
 #pragma once
 
 
+namespace TetrisGame {
+
 struct Position{
     int x;
     int y;
@@ -15,3 +17,5 @@ enum class Direction{
     RIGHT,
     DOWN
 };
+
+}

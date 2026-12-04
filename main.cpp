@@ -9,6 +9,7 @@
 using namespace ConnectFourGame;
 using namespace TicTacToeGame;
 using namespace SnakeGame;
+using namespace TetrisGame;
 
 int main() {
 
@@ -60,7 +61,8 @@ int main() {
             }
 
             case 4: {
-                Tetris();
+                Tetris game;
+                game.run();
                 break;
             }
 
