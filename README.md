@@ -6,6 +6,11 @@
 
 <img width="880" height="540" alt="Snake" src="https://github.com/user-attachments/assets/84582d0f-743a-4b3a-86a4-0a9f119deb09" />
 
+**Tetris**:-
+
+<img width="1280" height="720" alt="Tetris" src="https://github.com/user-attachments/assets/5a136b19-1cae-42f6-8ac8-b53ff0cd3083" />
+
+
 **TicTacToe**:- 
 
 <img width="880" height="540" alt="TicTacToe" src="https://github.com/user-attachments/assets/ccb15407-8a4c-4f39-b12d-8435f9830e8f" />
