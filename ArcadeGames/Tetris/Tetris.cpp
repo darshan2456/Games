@@ -1,4 +1,5 @@
 #include "Tetris.hpp"
+#include "Tetromino.hpp"
 #include <random>
 #include <raylib.h>
 
@@ -31,6 +32,20 @@ bool Tetris::tryMove(Direction direction){
     return true;
 }
 
+
+bool Tetris::tryRotate(){
+    Tetromino candidate = currentPiece;
+
+    candidate.rotate();
+
+    if(!ground.isValidPosition(candidate)){
+        return false;
+    }
+
+    currentPiece=candidate;
+
+    return true;
+}
 
 // return true when tetromino locks into the grid otherwise false
 bool Tetris::update(){
@@ -70,6 +85,9 @@ void Tetris::run(){
         }
         if(IsKeyPressed(KEY_RIGHT)){
             tryMove(Direction::RIGHT);
+        }
+        if(IsKeyPressed(KEY_W)){
+            tryRotate();
         }
         if(IsKeyPressed(KEY_A)){
             tryMove(Direction::LEFT);

@@ -20,6 +20,8 @@ public:
 
     std::array<Position, 4> getAbsolutePositions() const;
 
+    void rotate();
+
     ShapeType getType() const;
 };
 

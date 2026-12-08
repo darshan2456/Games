@@ -5,7 +5,7 @@
 namespace TetrisGame {
 
 Tetromino::Tetromino(ShapeType type)
-    : type(type), origin{3, 0} {
+    : type(type), origin{7, 0} {
 
     switch (type) {
 
@@ -84,6 +84,37 @@ std::array<Position, 4> Tetromino::getAbsolutePositions() const{
        }
 
        return positions;
+}
+
+
+void Tetromino::rotate(){
+
+    //block shape doesnt need rotation;
+    if(type==ShapeType::O){
+        return;
+    }
+
+    //rotate every relative block co-ordinate
+    for(auto& block:blocks){
+        int oldx=block.x;
+        block.x=block.y;
+        block.y=oldx;
+    }
+
+    //find minimum co-ordinates after rotation
+    int minx=blocks[0].x;
+    int miny=blocks[0].y;
+
+    for(const auto& block:blocks){
+        minx=std::min(minx, block.x);
+        miny=std::min(miny, block.y);
+    }
+
+    //normalize co-ordinates
+    for(auto& block:blocks){
+        block.x-=minx;
+        block.y-=miny;
+    }
 }
 
 

@@ -26,7 +26,7 @@ class Tetris{
         Tetromino generatePiece();
 
         bool tryMove(Direction direction);
-
+        bool tryRotate();
         bool update();
         void draw();
 

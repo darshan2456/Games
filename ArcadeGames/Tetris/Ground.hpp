@@ -6,7 +6,7 @@
 
 namespace TetrisGame {
 
-constexpr int GRID_WIDTH=30;
+constexpr int GRID_WIDTH=15;
 constexpr int GRID_HEIGHT=30;
 
 class Ground{

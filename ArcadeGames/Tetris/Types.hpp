@@ -9,7 +9,7 @@ struct Position{
 };
 
 enum class ShapeType{
-    I, O, T, L, J
+    I, O, T, L, J, S, Z
 };
 
 enum class Direction{
