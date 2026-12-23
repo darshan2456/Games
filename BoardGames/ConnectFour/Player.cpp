@@ -3,19 +3,16 @@
 
 namespace ConnectFourGame {
 
-    Player::Player(const std::string& name, char symbol){
-        this->name=name;
-        this->symbol=symbol;
-    }
+Player::Player(const std::string& name, char symbol)
+{
+    this->name = name;
+    this->symbol = symbol;
+}
 
-    //getter functions for getting name and symbol
+// getter functions for getting name and symbol
 
-    std::string Player::getName() const{
-        return name;
-    }
+std::string Player::getName() const { return name; }
 
-    char Player::getSymbol() const{
-        return symbol;
-    }
+char Player::getSymbol() const { return symbol; }
 
 }

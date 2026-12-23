@@ -7,23 +7,24 @@ namespace TetrisGame {
 
 Ground::Ground() = default;
 
-bool Ground::isValidPosition(const Tetromino &piece) const{
-    auto positions=piece.getAbsolutePositions();
+bool Ground::isValidPosition(const Tetromino& piece) const
+{
+    auto positions = piece.getAbsolutePositions();
 
-    for(const Position& block : positions){
-        if(block.x < 0 || block.x >= GRID_WIDTH){
+    for (const Position& block : positions) {
+        if (block.x < 0 || block.x >= GRID_WIDTH) {
             return false;
         }
 
-        if(block.y >= GRID_HEIGHT){
+        if (block.y >= GRID_HEIGHT) {
             return false;
         }
 
-        if(block.y<0){
+        if (block.y < 0) {
             continue;
         }
 
-        if(grid[block.y][block.x]!=0){
+        if (grid[block.y][block.x] != 0) {
             return false;
         }
     }
@@ -31,18 +32,19 @@ bool Ground::isValidPosition(const Tetromino &piece) const{
     return true;
 }
 
-void Ground::lockPiece(const Tetromino &piece){
-    auto positions=piece.getAbsolutePositions();
+void Ground::lockPiece(const Tetromino& piece)
+{
+    auto positions = piece.getAbsolutePositions();
 
-    for(const Position& block : positions){
-        if(block.y >=0 && block.y <GRID_HEIGHT && block.x >= 0 &&  block.x < GRID_WIDTH){
-            grid[block.y][block.x]=1;
+    for (const Position& block : positions) {
+        if (block.y >= 0 && block.y < GRID_HEIGHT && block.x >= 0 && block.x < GRID_WIDTH) {
+            grid[block.y][block.x] = 1;
         }
     }
-
 }
 
-int Ground::clearCompletedRows() {
+int Ground::clearCompletedRows()
+{
     int clearedRows = 0;
 
     for (int row = GRID_HEIGHT - 1; row >= 0; --row) {
@@ -74,8 +76,6 @@ int Ground::clearCompletedRows() {
     return clearedRows;
 }
 
-const std::array<std::array<int, GRID_WIDTH>, GRID_HEIGHT>&  Ground::getGrid() const{
-    return grid;
-}
+const std::array<std::array<int, GRID_WIDTH>, GRID_HEIGHT>& Ground::getGrid() const { return grid; }
 
 }

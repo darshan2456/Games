@@ -3,13 +3,12 @@
 
 namespace ConnectFourGame {
 
-Board::Board(){
-    reset();
-}
+Board::Board() { reset(); }
 
-void Board::reset(){
-    lastPlacedColumn=-1;
-    lastPlacedRow=-1;
+void Board::reset()
+{
+    lastPlacedColumn = -1;
+    lastPlacedRow = -1;
 
     std::array<char, 7> dummy;
     dummy.fill(' ');
@@ -17,8 +16,8 @@ void Board::reset(){
     grid.fill(dummy);
 }
 
-
-void Board::display() const {
+void Board::display() const
+{
 
     std::cout << "\n    0   1   2   3   4   5   6\n";
     std::cout << "  -----------------------------\n";
@@ -30,11 +29,9 @@ void Board::display() const {
 
             if (cell == 'R') {
                 std::cout << "| \033[31mO\033[0m ";
-            }
-            else if (cell == 'Y') {
+            } else if (cell == 'Y') {
                 std::cout << "| \033[33mO\033[0m ";
-            }
-            else {
+            } else {
                 std::cout << "|   ";
             }
         }
@@ -44,9 +41,10 @@ void Board::display() const {
     }
 }
 
-bool Board::isFull() const{
-    for(int col=0; col<7; col++){
-        if(grid[0][col]==' '){
+bool Board::isFull() const
+{
+    for (int col = 0; col < 7; col++) {
+        if (grid[0][col] == ' ') {
             return false;
         }
     }
@@ -54,19 +52,19 @@ bool Board::isFull() const{
     return true;
 }
 
+bool Board::dropDisk(int col, char symbol)
+{
 
-bool Board::dropDisk(int col, char symbol){
-
-    if(col<0 || col>6){
+    if (col < 0 || col > 6) {
         return false;
     }
 
-    for(int i=5;i>=0;i--){
-        if(grid[i][col]==' '){
-            grid[i][col]=symbol;
+    for (int i = 5; i >= 0; i--) {
+        if (grid[i][col] == ' ') {
+            grid[i][col] = symbol;
 
-            lastPlacedColumn=col;
-            lastPlacedRow=i;
+            lastPlacedColumn = col;
+            lastPlacedRow = i;
             return true;
         }
     }
@@ -74,8 +72,9 @@ bool Board::dropDisk(int col, char symbol){
     return false;
 }
 
-//helper function for checkWin
-int Board::countConnected(int row, int col, int dr, int dc) const {
+// helper function for checkWin
+int Board::countConnected(int row, int col, int dr, int dc) const
+{
     if (row < 0 || row >= 6 || col < 0 || col >= 7) {
         return 0;
     }
@@ -87,8 +86,7 @@ int Board::countConnected(int row, int col, int dr, int dc) const {
         int nextRow = row + dr;
         int nextCol = col + dc;
 
-        if (nextRow < 0 || nextRow >= 6 ||
-            nextCol < 0 || nextCol >= 7) {
+        if (nextRow < 0 || nextRow >= 6 || nextCol < 0 || nextCol >= 7) {
             break;
         }
 
@@ -104,54 +102,54 @@ int Board::countConnected(int row, int col, int dr, int dc) const {
     return counter;
 }
 
-char Board::checkWin() const{
+char Board::checkWin() const
+{
     // case1 = north + south
     // case 2 = east + west
     // case 3 = southeast + northwest
     // case 4 = southwest + northeast
 
-    if(lastPlacedRow==-1 || lastPlacedColumn==-1){
+    if (lastPlacedRow == -1 || lastPlacedColumn == -1) {
         return ' ';
     }
 
     char symbol = grid[lastPlacedRow][lastPlacedColumn];
 
-    int north=countConnected(lastPlacedRow, lastPlacedColumn, -1, 0);
-    int south=countConnected(lastPlacedRow, lastPlacedColumn, 1, 0);
+    int north = countConnected(lastPlacedRow, lastPlacedColumn, -1, 0);
+    int south = countConnected(lastPlacedRow, lastPlacedColumn, 1, 0);
 
-    int case1=1+north+south;
+    int case1 = 1 + north + south;
 
-    if(case1>=4){
+    if (case1 >= 4) {
         return symbol;
     }
 
-    int east=countConnected(lastPlacedRow, lastPlacedColumn, 0, 1);
-    int west=countConnected(lastPlacedRow, lastPlacedColumn, 0, -1);
+    int east = countConnected(lastPlacedRow, lastPlacedColumn, 0, 1);
+    int west = countConnected(lastPlacedRow, lastPlacedColumn, 0, -1);
 
-    int case2=1+east+west;
+    int case2 = 1 + east + west;
 
-    if(case2 >=4){
+    if (case2 >= 4) {
         return symbol;
     }
 
-    int southeast=countConnected(lastPlacedRow, lastPlacedColumn, 1, 1);
-    int northwest=countConnected(lastPlacedRow, lastPlacedColumn, -1, -1);
+    int southeast = countConnected(lastPlacedRow, lastPlacedColumn, 1, 1);
+    int northwest = countConnected(lastPlacedRow, lastPlacedColumn, -1, -1);
 
-    int case3=1+southeast+northwest;
+    int case3 = 1 + southeast + northwest;
 
-    if(case3 >=4){
+    if (case3 >= 4) {
         return symbol;
     }
 
-    int southwest=countConnected(lastPlacedRow, lastPlacedColumn, 1, -1);
-    int northeast=countConnected(lastPlacedRow, lastPlacedColumn, -1, 1);
+    int southwest = countConnected(lastPlacedRow, lastPlacedColumn, 1, -1);
+    int northeast = countConnected(lastPlacedRow, lastPlacedColumn, -1, 1);
 
-    int case4=1+southwest+northeast;
+    int case4 = 1 + southwest + northeast;
 
-    if(case4 >=4){
+    if (case4 >= 4) {
         return symbol;
     }
-
 
     return ' ';
 }

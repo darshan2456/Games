@@ -30,8 +30,7 @@ int safeInputInt(int& input, const std::string& prompt, int min, int max)
     }
 
     if (val < min || val > max) {
-        std::cout << "\nValue must be between "
-                  << min << " and " << max << ".\n\n";
+        std::cout << "\nValue must be between " << min << " and " << max << ".\n\n";
 
         return 0;
     }

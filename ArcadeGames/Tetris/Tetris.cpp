@@ -6,24 +6,31 @@
 namespace TetrisGame {
 
 Tetris::Tetris()
-    : ground(), rng(std::random_device{}()), currentPiece(generatePiece()), gameOver(false), score(0), lastFallTime(0.0)
+    : ground()
+    , rng(std::random_device { }())
+    , currentPiece(generatePiece())
+    , gameOver(false)
+    , score(0)
+    , lastFallTime(0.0)
 {
 }
 
-Tetromino Tetris::generatePiece(){
-    std::uniform_int_distribution<int> dist(0,4);
+Tetromino Tetris::generatePiece()
+{
+    std::uniform_int_distribution<int> dist(0, 4);
 
     ShapeType type = static_cast<ShapeType>(dist(rng));
 
     return Tetromino(type);
 }
 
-bool Tetris::tryMove(Direction direction){
+bool Tetris::tryMove(Direction direction)
+{
     Tetromino candidate = currentPiece;
 
     candidate.move(direction);
 
-    if(!ground.isValidPosition(candidate)){
+    if (!ground.isValidPosition(candidate)) {
         return false;
     }
 
@@ -32,32 +39,33 @@ bool Tetris::tryMove(Direction direction){
     return true;
 }
 
-
-bool Tetris::tryRotate(){
+bool Tetris::tryRotate()
+{
     Tetromino candidate = currentPiece;
 
     candidate.rotate();
 
-    if(!ground.isValidPosition(candidate)){
+    if (!ground.isValidPosition(candidate)) {
         return false;
     }
 
-    currentPiece=candidate;
+    currentPiece = candidate;
 
     return true;
 }
 
 // return true when tetromino locks into the grid otherwise false
-bool Tetris::update(){
+bool Tetris::update()
+{
     double currentTime = GetTime();
 
-    if(currentTime - lastFallTime < FALL_INTERVAL){
+    if (currentTime - lastFallTime < FALL_INTERVAL) {
         return false;
     }
 
     lastFallTime = currentTime;
 
-    if(tryMove(Direction::DOWN)){
+    if (tryMove(Direction::DOWN)) {
         return false;
     }
 
@@ -66,43 +74,39 @@ bool Tetris::update(){
     return true;
 }
 
-
-//main game loop
-void Tetris::run(){
-    InitWindow(
-           GRID_WIDTH * CELL_SIZE,
-           GRID_HEIGHT * CELL_SIZE,
-           "Tetris"
-       );
+// main game loop
+void Tetris::run()
+{
+    InitWindow(GRID_WIDTH * CELL_SIZE, GRID_HEIGHT * CELL_SIZE, "Tetris");
 
     SetTargetFPS(60);
 
     lastFallTime = GetTime();
 
-    while(!WindowShouldClose() && !gameOver){
-        if(IsKeyPressed(KEY_LEFT)){
+    while (!WindowShouldClose() && !gameOver) {
+        if (IsKeyPressed(KEY_LEFT)) {
             tryMove(Direction::LEFT);
         }
-        if(IsKeyPressed(KEY_RIGHT)){
+        if (IsKeyPressed(KEY_RIGHT)) {
             tryMove(Direction::RIGHT);
         }
-        if(IsKeyPressed(KEY_W)){
+        if (IsKeyPressed(KEY_W)) {
             tryRotate();
         }
-        if(IsKeyPressed(KEY_A)){
+        if (IsKeyPressed(KEY_A)) {
             tryMove(Direction::LEFT);
         }
-        if(IsKeyPressed(KEY_D)){
+        if (IsKeyPressed(KEY_D)) {
             tryMove(Direction::RIGHT);
         }
-        //update return true means tetromino locked onto the grid
-        if(update()){
-            score+=ground.clearCompletedRows()*100;
+        // update return true means tetromino locked onto the grid
+        if (update()) {
+            score += ground.clearCompletedRows() * 100;
 
             currentPiece = generatePiece();
 
-            if(!ground.isValidPosition(currentPiece)){
-                gameOver=true;
+            if (!ground.isValidPosition(currentPiece)) {
+                gameOver = true;
                 break;
             }
         }
@@ -113,7 +117,8 @@ void Tetris::run(){
     CloseWindow();
 }
 
-void Tetris::draw(){
+void Tetris::draw()
+{
     BeginDrawing();
 
     ClearBackground(BLACK);
@@ -122,45 +127,37 @@ void Tetris::draw(){
 
     DrawText(TextFormat("Score: %d", score), 10, 10, 20, WHITE);
 
-    //main rendering loop
+    // main rendering loop
     for (int row = 0; row < GRID_HEIGHT; row++) {
-            for (int col = 0; col < GRID_WIDTH; col++) {
+        for (int col = 0; col < GRID_WIDTH; col++) {
 
-                int x = col * CELL_SIZE;
-                int y = row * CELL_SIZE;
+            int x = col * CELL_SIZE;
+            int y = row * CELL_SIZE;
 
-                if (grid[row][col] != 0) {
-                    DrawRectangle(
-                        x, y,
-                        CELL_SIZE, CELL_SIZE,
-                        BLUE
-                    );
-                }
-
-                DrawRectangleLines(
-                    x, y,
-                    CELL_SIZE, CELL_SIZE,
-                    DARKGRAY
-                );
+            if (grid[row][col] != 0) {
+                DrawRectangle(x, y, CELL_SIZE, CELL_SIZE, BLUE);
             }
-        }
 
-    //rendering the currently falling tetromino
+            DrawRectangleLines(x, y, CELL_SIZE, CELL_SIZE, DARKGRAY);
+        }
+    }
+
+    // rendering the currently falling tetromino
     const auto positions = currentPiece.getAbsolutePositions();
 
-    for(const Position& block:positions){
-        if(block.y < 0){
+    for (const Position& block : positions) {
+        if (block.y < 0) {
             continue;
         }
 
-        //draw the falling blocks
+        // draw the falling blocks
         DrawRectangle(block.x * CELL_SIZE, block.y * CELL_SIZE, CELL_SIZE, CELL_SIZE, YELLOW);
-        //draw boundary around the falling blocks
-        DrawRectangleLines(block.x * CELL_SIZE, block.y * CELL_SIZE, CELL_SIZE, CELL_SIZE, DARKGRAY);
+        // draw boundary around the falling blocks
+        DrawRectangleLines(
+            block.x * CELL_SIZE, block.y * CELL_SIZE, CELL_SIZE, CELL_SIZE, DARKGRAY);
     }
 
     EndDrawing();
 }
-
 
 }

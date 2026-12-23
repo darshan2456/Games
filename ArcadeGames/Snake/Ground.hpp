@@ -5,28 +5,26 @@
 #include <deque>
 #include <random>
 
-
 namespace SnakeGame {
 
-class Ground{
-    private:
-        int columns;
-        int rows;
+class Ground {
+private:
+    int columns;
+    int rows;
 
-        Position food;
-        std::mt19937 rng;
+    Position food;
+    std::mt19937 rng;
 
-    public:
-        Ground(int columns=40, int rows=30);
-        bool spawnFood(const std::deque<Position>& snakeBody);
+public:
+    Ground(int columns = 40, int rows = 30);
+    bool spawnFood(const std::deque<Position>& snakeBody);
 
-        Position getFoodPosition() const;
+    Position getFoodPosition() const;
 
-        int getColumns() const;
-        int getRows() const;
+    int getColumns() const;
+    int getRows() const;
 
-        bool isInside(Position position) const;
+    bool isInside(Position position) const;
 };
-
 
 }

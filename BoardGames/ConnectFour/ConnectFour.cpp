@@ -1,17 +1,20 @@
-#include <iostream>
-#include <string>
 #include "ConnectFour.hpp"
-#include "Player.hpp"
 #include "../../utils/clearScreen.hpp"
 #include "../../utils/safeInput.hpp"
+#include "Player.hpp"
+#include <iostream>
+#include <string>
 
 namespace ConnectFourGame {
 
-ConnectFour::ConnectFour(): player1("Player1", 'R'), player2("Player2", 'Y'){
-
+ConnectFour::ConnectFour()
+    : player1("Player1", 'R')
+    , player2("Player2", 'Y')
+{
 }
 
-void ConnectFour::displayInstructions() {
+void ConnectFour::displayInstructions()
+{
     std::cout << "\n===================================\n\n";
     std::cout << "Welcome to Connect Four Multiplayer!\n\n";
 
@@ -28,25 +31,21 @@ void ConnectFour::displayInstructions() {
     std::cout << "Enter -1 anytime to exit.\n\n";
 }
 
-bool ConnectFour::getPlayerNames() {
+bool ConnectFour::getPlayerNames()
+{
     std::string name1;
     std::string name2;
 
     while (true) {
 
         while (true) {
-            int status = safeInputString(
-                name1,
-                "Enter name of first player: ",
-                20
-            );
+            int status = safeInputString(name1, "Enter name of first player: ", 20);
 
             if (status == 0) {
                 continue;
             }
 
-            if (status == INPUT_EXIT_SIGNAL ||
-                status == INPUT_EOF_SIGNAL) {
+            if (status == INPUT_EXIT_SIGNAL || status == INPUT_EOF_SIGNAL) {
                 return false;
             }
 
@@ -54,18 +53,13 @@ bool ConnectFour::getPlayerNames() {
         }
 
         while (true) {
-            int status = safeInputString(
-                name2,
-                "Enter name of second player: ",
-                20
-            );
+            int status = safeInputString(name2, "Enter name of second player: ", 20);
 
             if (status == 0) {
                 continue;
             }
 
-            if (status == INPUT_EXIT_SIGNAL ||
-                status == INPUT_EOF_SIGNAL) {
+            if (status == INPUT_EXIT_SIGNAL || status == INPUT_EOF_SIGNAL) {
                 return false;
             }
 
@@ -84,31 +78,32 @@ bool ConnectFour::getPlayerNames() {
     }
 }
 
-void ConnectFour::playMultiplayer(){
-    while(1){
+void ConnectFour::playMultiplayer()
+{
+    while (1) {
         board.reset();
 
         displayInstructions();
 
-        if(!getPlayerNames()){
+        if (!getPlayerNames()) {
             return;
         }
 
         clearScreen();
         board.display();
 
-        bool player1Turn=true;
-        bool gameover=false;
+        bool player1Turn = true;
+        bool gameover = false;
 
-        //main game loop
-        while(!gameover && !board.isFull()){
-            const Player& currentplayer=player1Turn? player1 : player2;
+        // main game loop
+        while (!gameover && !board.isFull()) {
+            const Player& currentplayer = player1Turn ? player1 : player2;
 
             int col;
 
-            std::cout<<"\n"<<currentplayer.getName()<<"'s turn"<<"\n\n";
+            std::cout << "\n" << currentplayer.getName() << "'s turn" << "\n\n";
 
-            int status=safeInputInt(col,  "\nEnter column (0-6): ", 0, 6);
+            int status = safeInputInt(col, "\nEnter column (0-6): ", 0, 6);
 
             if (status == INPUT_EXIT_SIGNAL || status == INPUT_EOF_SIGNAL) {
                 std::cout << "\nExiting Connect Four...\n";
@@ -120,8 +115,8 @@ void ConnectFour::playMultiplayer(){
                 continue;
             }
 
-            if(!board.dropDisk(col, currentplayer.getSymbol())){
-                std::cout<< "\nColumn is full. Choose another column\n\n";
+            if (!board.dropDisk(col, currentplayer.getSymbol())) {
+                std::cout << "\nColumn is full. Choose another column\n\n";
                 continue;
             }
 
@@ -130,58 +125,47 @@ void ConnectFour::playMultiplayer(){
 
             char winner = board.checkWin();
 
-            if(winner!=' '){
+            if (winner != ' ') {
                 std::cout << "\n" << currentplayer.getName() << " won";
-                gameover=true;
+                gameover = true;
                 break;
             }
 
-            //switch turns with a boolean variable toggle
+            // switch turns with a boolean variable toggle
             player1Turn = !player1Turn;
         }
 
-        if(!gameover){
-            std::cout<< "\nGame Draw!\n";
+        if (!gameover) {
+            std::cout << "\nGame Draw!\n";
         }
 
         std::cout << "\n----------------------------------\n";
-
     }
 }
 
-void ConnectFour::playComputer() {
-    std::cout << "\nComputer mode coming soon...\n\n";
-}
+void ConnectFour::playComputer() { std::cout << "\nComputer mode coming soon...\n\n"; }
 
-
-
-void ConnectFour::startGame() {
+void ConnectFour::startGame()
+{
 
     while (true) {
 
         int mode;
 
-        int status = safeInputInt(
-            mode,
-            "\nEnter 1 for computer and 2 for multiplayer: ",
-            1,
-            2
-        );
+        int status = safeInputInt(mode, "\nEnter 1 for computer and 2 for multiplayer: ", 1, 2);
 
         if (status == 0) {
             continue;
         }
 
-        if (status == INPUT_EXIT_SIGNAL ||
-            status == INPUT_EOF_SIGNAL) {
+        if (status == INPUT_EXIT_SIGNAL || status == INPUT_EOF_SIGNAL) {
             std::cout << "\nExiting Connect Four...\n";
             return;
         }
 
         if (mode == 1) {
             playComputer();
-        }
-        else {
+        } else {
             playMultiplayer();
         }
     }

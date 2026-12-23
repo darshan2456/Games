@@ -7,33 +7,31 @@
 
 namespace TetrisGame {
 
-class Tetris{
-    private:
+class Tetris {
+private:
+    static constexpr int CELL_SIZE = 20;
+    static constexpr double FALL_INTERVAL = 0.2;
 
-        static constexpr int CELL_SIZE = 20;
-        static constexpr double FALL_INTERVAL = 0.2;
+    Ground ground;
 
-        Ground ground;
+    std::mt19937 rng;
+    Tetromino currentPiece;
 
-        std::mt19937 rng;
-        Tetromino currentPiece;
+    bool gameOver;
+    int score;
 
-        bool gameOver;
-        int score;
+    double lastFallTime;
 
-        double lastFallTime;
+    Tetromino generatePiece();
 
-        Tetromino generatePiece();
+    bool tryMove(Direction direction);
+    bool tryRotate();
+    bool update();
+    void draw();
 
-        bool tryMove(Direction direction);
-        bool tryRotate();
-        bool update();
-        void draw();
-
-    public:
-
-        Tetris();
-        void run();
+public:
+    Tetris();
+    void run();
 };
 
 }

@@ -3,58 +3,57 @@
 #include <cstddef>
 #include <deque>
 
-
 namespace SnakeGame {
 
+Snake::Snake() { reset(); }
 
-Snake::Snake(){
-    reset();
-}
-
-void Snake::move(bool shouldGrow){
-    Position newhead=body.front();
+void Snake::move(bool shouldGrow)
+{
+    Position newhead = body.front();
 
     switch (direction) {
-        case Direction::UP:
-            newhead.y--;
-            break;
-        case Direction::DOWN:
-            newhead.y++;
-            break;
-        case Direction::LEFT:
-            newhead.x--;
-            break;
-        case Direction::RIGHT:
-            newhead.x++;
-            break;
+    case Direction::UP:
+        newhead.y--;
+        break;
+    case Direction::DOWN:
+        newhead.y++;
+        break;
+    case Direction::LEFT:
+        newhead.x--;
+        break;
+    case Direction::RIGHT:
+        newhead.x++;
+        break;
     }
 
     body.push_front(newhead);
 
-    if(!shouldGrow){
+    if (!shouldGrow) {
         body.pop_back();
     }
 }
 
-void Snake::changeDirection(Direction newDirection){
+void Snake::changeDirection(Direction newDirection)
+{
 
-    //prevents snake from reversing direction directly
-    if ((direction == Direction::UP && newDirection == Direction::DOWN) ||
-        (direction == Direction::DOWN && newDirection == Direction::UP) ||
-        (direction == Direction::LEFT && newDirection == Direction::RIGHT) ||
-        (direction == Direction::RIGHT && newDirection == Direction::LEFT)) {
+    // prevents snake from reversing direction directly
+    if ((direction == Direction::UP && newDirection == Direction::DOWN)
+        || (direction == Direction::DOWN && newDirection == Direction::UP)
+        || (direction == Direction::LEFT && newDirection == Direction::RIGHT)
+        || (direction == Direction::RIGHT && newDirection == Direction::LEFT)) {
         return;
     }
 
-    direction=newDirection;
+    direction = newDirection;
 }
 
-bool Snake::checkSelfCollision() const{
-    const Position& head=body.front();
+bool Snake::checkSelfCollision() const
+{
+    const Position& head = body.front();
 
-    //start from index 1 because 0 index is the head itself
-    for(int i=1;i<body.size();i++){
-        if(head.x==body[i].x && head.y==body[i].y){
+    // start from index 1 because 0 index is the head itself
+    for (int i = 1; i < body.size(); i++) {
+        if (head.x == body[i].x && head.y == body[i].y) {
             return true;
         }
     }
@@ -62,19 +61,17 @@ bool Snake::checkSelfCollision() const{
     return false;
 }
 
-void Snake::reset(){
+void Snake::reset()
+{
     body.clear();
 
-    body.push_back({10,10});
-    body.push_back({9,10});
-    body.push_back({8,10});
+    body.push_back({ 10, 10 });
+    body.push_back({ 9, 10 });
+    body.push_back({ 8, 10 });
 
-    direction=Direction::RIGHT;
+    direction = Direction::RIGHT;
 }
 
-const std::deque<Position>& Snake::getBody() const{
-    return body;
-}
-
+const std::deque<Position>& Snake::getBody() const { return body; }
 
 }

@@ -1,8 +1,8 @@
 #pragma once
 
-namespace  SnakeGame {
+namespace SnakeGame {
 
-struct Position{
+struct Position {
     int x;
     int y;
 };
