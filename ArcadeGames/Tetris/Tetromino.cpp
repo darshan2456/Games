@@ -5,8 +5,8 @@
 namespace TetrisGame {
 
 Tetromino::Tetromino(ShapeType type)
-    : type(type)
-    , origin { 7, 0 }
+    : origin { 7, 0 }
+    , type(type)
 {
 
     switch (type) {

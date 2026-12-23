@@ -52,7 +52,7 @@ bool Snake::checkSelfCollision() const
     const Position& head = body.front();
 
     // start from index 1 because 0 index is the head itself
-    for (int i = 1; i < body.size(); i++) {
+    for (std::size_t i = 1; i < body.size(); i++) {
         if (head.x == body[i].x && head.y == body[i].y) {
             return true;
         }

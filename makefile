@@ -5,6 +5,8 @@ ifeq ($(OS),Windows_NT)
     RAYLIB = raylib-5.5_win64_mingw-w64
 endif
 
+CXXFLAGS = -std=c++17 -Wall -Wextra -Wpedantic
+
 SRCS = $(wildcard *.cpp utils/*.cpp \
                   BoardGames/TicTacToe/*.cpp BoardGames/ConnectFour/*.cpp \
                   ArcadeGames/Snake/*.cpp ArcadeGames/Tetris/*.cpp)
@@ -13,11 +15,11 @@ SRCS = $(wildcard *.cpp utils/*.cpp \
 
 all:
 ifeq ($(OS),Windows_NT)
-	g++ -std=c++17 $(SRCS) -o game.exe -I$(RAYLIB)/include $(RAYLIB)/lib/libraylib.a -lopengl32 -lgdi32 -lwinmm
+	g++ $(CXXFLAGS) $(SRCS) -o game.exe -I$(RAYLIB)/include $(RAYLIB)/lib/libraylib.a -lopengl32 -lgdi32 -lwinmm
 else ifeq ($(shell uname -s),Darwin)
-	g++ -std=c++17 $(SRCS) -o game $(shell pkg-config --cflags --libs raylib)
+	g++ $(CXXFLAGS) $(SRCS) -o game $(shell pkg-config --cflags --libs raylib)
 else
-	g++ -std=c++17 $(SRCS) -o game -I/usr/local/include -L/usr/local/lib \
+	g++ $(CXXFLAGS) $(SRCS) -o game -I/usr/local/include -L/usr/local/lib \
 	    -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
 endif
 
