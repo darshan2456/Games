@@ -62,8 +62,8 @@ bool TicTacToe::getPlayerNames()
                 continue;
             }
 
-            player1 = Player(name1, 'X');
-            player2 = Player(name2, 'O');
+            player1 = BoardGames::Player(name1, 'X');
+            player2 = BoardGames::Player(name2, 'O');
 
             return true;
         }
@@ -73,7 +73,7 @@ bool TicTacToe::getPlayerNames()
     }
 }
 
-bool TicTacToe::playTurn(const Player& curr_player)
+bool TicTacToe::playTurn(const BoardGames::Player& curr_player)
 {
     while (1) {
         int choice;
@@ -130,7 +130,7 @@ void TicTacToe::playMultiplayer()
 
         // game loop
         while (!gameover && !board.isFull()) {
-            const Player& currentPlayer = player1Turn ? player1 : player2;
+            const BoardGames::Player& currentPlayer = player1Turn ? player1 : player2;
 
             if (!playTurn(currentPlayer)) {
                 return;

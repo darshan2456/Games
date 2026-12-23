@@ -1,7 +1,7 @@
 #include "ConnectFour.hpp"
 #include "../../utils/clearScreen.hpp"
 #include "../../utils/safeInput.hpp"
-#include "Player.hpp"
+#include "../Player.hpp"
 #include <iostream>
 #include <string>
 #include <string_view>
@@ -60,8 +60,8 @@ bool ConnectFour::getPlayerNames()
                 continue;
             }
 
-            player1 = Player(name1, 'R');
-            player2 = Player(name2, 'Y');
+            player1 = BoardGames::Player(name1, 'R');
+            player2 = BoardGames::Player(name2, 'Y');
 
             return true;
         }
@@ -89,7 +89,7 @@ void ConnectFour::playMultiplayer()
 
         // main game loop
         while (!gameover && !board.isFull()) {
-            const Player& currentplayer = player1Turn ? player1 : player2;
+            const BoardGames::Player& currentplayer = player1Turn ? player1 : player2;
 
             int col;
 

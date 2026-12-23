@@ -2,23 +2,23 @@
 
 #include <string>
 
+#include "../Player.hpp"
 #include "Board.hpp"
-#include "Player.hpp"
 
 namespace TicTacToeGame {
 
 class TicTacToe {
 private:
     Board board;
-    Player player1;
-    Player player2;
+    BoardGames::Player player1;
+    BoardGames::Player player2;
 
     // boolean variable to maintain state of the game
     bool gameover;
 
     void displayInstructions() const;
     bool getPlayerNames();
-    bool playTurn(const Player& curr_player);
+    bool playTurn(const BoardGames::Player& curr_player);
     void playMultiplayer();
     void playComputer();
 
