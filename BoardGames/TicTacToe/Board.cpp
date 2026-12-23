@@ -1,7 +1,7 @@
 #include <iostream>
 
-#include "../../utils/vec2.hpp"
 #include "Board.hpp"
+#include "utils/vec2.hpp"
 
 namespace TicTacToeGame {
 

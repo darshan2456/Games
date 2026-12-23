@@ -2,8 +2,8 @@
 
 #include <string>
 
-#include "../Player.hpp"
 #include "Board.hpp"
+#include "BoardGames/Player.hpp"
 
 namespace TicTacToeGame {
 

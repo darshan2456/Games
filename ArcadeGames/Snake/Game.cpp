@@ -1,7 +1,7 @@
 #include "Game.hpp"
-#include "../../utils/vec2.hpp"
-#include "raylib.h"
+#include "utils/vec2.hpp"
 #include <cstddef>
+#include <raylib.h>
 
 namespace SnakeGame {
 

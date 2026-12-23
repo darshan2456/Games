@@ -1,8 +1,8 @@
 #pragma once
 
-#include "../../utils/rect.hpp"
 #include "Tetromino.hpp"
 #include "Types.hpp"
+#include "utils/rect.hpp"
 #include <array>
 
 namespace TetrisGame {

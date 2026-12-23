@@ -1,9 +1,9 @@
 #pragma once
 
-#include "../../utils/vec2.hpp"
 #include "Ground.hpp"
 #include "Tetromino.hpp"
 #include "Types.hpp"
+#include "utils/vec2.hpp"
 #include <random>
 
 namespace TetrisGame {

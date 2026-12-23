@@ -1,5 +1,5 @@
 #include "Snake.hpp"
-#include "../../utils/vec2.hpp"
+#include "utils/vec2.hpp"
 #include <algorithm>
 #include <deque>
 

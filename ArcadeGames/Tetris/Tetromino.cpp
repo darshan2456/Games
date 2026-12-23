@@ -1,6 +1,6 @@
 #include "Tetromino.hpp"
-#include "../../utils/vec2.hpp"
 #include "Types.hpp"
+#include "utils/vec2.hpp"
 #include <algorithm>
 #include <array>
 

@@ -1,7 +1,7 @@
 #include "TicTacToe.hpp"
-#include "../../utils/clearScreen.hpp"
-#include "../../utils/safeInput.hpp"
-#include "../Player.hpp"
+#include "BoardGames/Player.hpp"
+#include "utils/clearScreen.hpp"
+#include "utils/safeInput.hpp"
 #include <iostream>
 #include <string>
 #include <string_view>

@@ -1,7 +1,7 @@
 
 #include "Ground.hpp"
-#include "../../utils/rect.hpp"
-#include "../../utils/vec2.hpp"
+#include "utils/rect.hpp"
+#include "utils/vec2.hpp"
 
 #include <algorithm>
 #include <cstddef>

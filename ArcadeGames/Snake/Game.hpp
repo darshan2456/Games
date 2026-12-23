@@ -1,8 +1,8 @@
 #pragma once
 
-#include "../../utils/rect.hpp"
 #include "Ground.hpp"
 #include "Snake.hpp"
+#include "utils/rect.hpp"
 
 namespace SnakeGame {
 

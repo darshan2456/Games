@@ -1,6 +1,6 @@
 #include "Ground.hpp"
-#include "../../utils/vec2.hpp"
 #include "Tetromino.hpp"
+#include "utils/vec2.hpp"
 #include <algorithm>
 #include <array>
 

@@ -1,7 +1,7 @@
 #pragma once
 
-#include "../Player.hpp"
 #include "Board.hpp"
+#include "BoardGames/Player.hpp"
 
 namespace ConnectFourGame {
 

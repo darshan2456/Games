@@ -1,5 +1,5 @@
 #include "Board.hpp"
-#include "../../utils/vec2.hpp"
+#include "utils/vec2.hpp"
 #include <algorithm>
 #include <array>
 #include <iostream>
