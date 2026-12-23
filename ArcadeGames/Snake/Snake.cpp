@@ -14,7 +14,7 @@ Snake::Snake()
 
 void Snake::move(bool shouldGrow)
 {
-    utils::Position newhead = body.front() + direction;
+    const utils::Position newhead = body.front() + direction;
 
     body.push_front(newhead);
 

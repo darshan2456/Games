@@ -19,7 +19,7 @@ Tetromino Tetris::generatePiece()
 {
     std::uniform_int_distribution<int> dist(0, 4);
 
-    ShapeType type = static_cast<ShapeType>(dist(rng));
+    const ShapeType type = static_cast<ShapeType>(dist(rng));
 
     return Tetromino(type);
 }
@@ -57,7 +57,7 @@ bool Tetris::tryRotate()
 // return true when tetromino locks into the grid otherwise false
 bool Tetris::update()
 {
-    double currentTime = GetTime();
+    const double currentTime = GetTime();
 
     if (currentTime - lastFallTime < FALL_INTERVAL) {
         return false;
@@ -131,8 +131,8 @@ void Tetris::draw()
     for (int row = 0; row < GRID_HEIGHT; row++) {
         for (int col = 0; col < GRID_WIDTH; col++) {
 
-            int x = col * CELL_SIZE;
-            int y = row * CELL_SIZE;
+            const int x = col * CELL_SIZE;
+            const int y = row * CELL_SIZE;
 
             if (grid[row][col] != 0) {
                 DrawRectangle(x, y, CELL_SIZE, CELL_SIZE, BLUE);

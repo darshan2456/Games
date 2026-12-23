@@ -52,7 +52,7 @@ void Game::handleInput()
 
 void Game::update()
 {
-    double currentTime = GetTime();
+    const double currentTime = GetTime();
 
     if (currentTime - lastMoveTime < MOVE_INTERVAL) {
         return;
@@ -106,7 +106,7 @@ void Game::draw()
     }
 
     // retrieve food location and colour the cell red
-    utils::Position food = ground.getFoodPosition();
+    const utils::Position food = ground.getFoodPosition();
     DrawRectangle(food.x * CELL_SIZE, food.y * CELL_SIZE, CELL_SIZE, CELL_SIZE, RED);
 
     const auto& body = snake.getBody();

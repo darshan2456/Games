@@ -57,7 +57,7 @@ void Tetromino::rotate()
 
     // rotate every relative block co-ordinate
     for (auto& block : blocks) {
-        int oldx = block.x;
+        const int oldx = block.x;
         block.x = block.y;
         block.y = oldx;
     }

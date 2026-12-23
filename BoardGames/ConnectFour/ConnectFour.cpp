@@ -52,8 +52,8 @@ bool ConnectFour::getPlayerNames()
 {
     try {
         while (true) {
-            std::string name1 = readPlayerName("Enter name of first player: ");
-            std::string name2 = readPlayerName("Enter name of second player: ");
+            const std::string name1 = readPlayerName("Enter name of first player: ");
+            const std::string name2 = readPlayerName("Enter name of second player: ");
 
             if (name1 == name2) {
                 std::cout << "Names cannot be identical. Try again.\n\n";
@@ -114,7 +114,7 @@ void ConnectFour::playMultiplayer()
             clearScreen();
             board.display();
 
-            char winner = board.checkWin();
+            const char winner = board.checkWin();
 
             if (winner != ' ') {
                 std::cout << "\n" << currentplayer.getName() << " won";

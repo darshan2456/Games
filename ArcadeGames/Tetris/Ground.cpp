@@ -10,7 +10,7 @@ Ground::Ground() = default;
 
 bool Ground::isValidPosition(const Tetromino& piece) const
 {
-    auto positions = piece.getAbsolutePositions();
+    const auto positions = piece.getAbsolutePositions();
 
     for (const utils::Position& block : positions) {
         if (block.x < 0 || block.x >= GRID_WIDTH) {
@@ -35,7 +35,7 @@ bool Ground::isValidPosition(const Tetromino& piece) const
 
 void Ground::lockPiece(const Tetromino& piece)
 {
-    auto positions = piece.getAbsolutePositions();
+    const auto positions = piece.getAbsolutePositions();
 
     for (const utils::Position& block : positions) {
         if (block.y >= 0 && block.y < GRID_HEIGHT && block.x >= 0 && block.x < GRID_WIDTH) {
@@ -51,7 +51,7 @@ int Ground::clearCompletedRows()
     for (int row = GRID_HEIGHT - 1; row >= 0; --row) {
 
         // a row is complete when it has no empty cell
-        bool complete = std::find(grid[row].begin(), grid[row].end(), 0) == grid[row].end();
+        const bool complete = std::find(grid[row].begin(), grid[row].end(), 0) == grid[row].end();
 
         if (complete) {
             ++clearedRows;

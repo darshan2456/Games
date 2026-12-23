@@ -52,9 +52,9 @@ bool TicTacToe::getPlayerNames()
 {
     try {
         while (1) {
-            std::string name1
+            const std::string name1
                 = readPlayerName("Enter name of first player (20 chars max, enter 'X' to exit):- ");
-            std::string name2 = readPlayerName(
+            const std::string name2 = readPlayerName(
                 "Enter name of second player (20 chars max, enter 'X' to exit):- ");
 
             if (name1 == name2) {
@@ -92,8 +92,8 @@ bool TicTacToe::playTurn(const BoardGames::Player& curr_player)
         }
 
         // convert choice into rows and columns
-        int row = (choice - 1) / 3;
-        int col = (choice - 1) % 3;
+        const int row = (choice - 1) / 3;
+        const int col = (choice - 1) % 3;
 
         if (!board.makeMove(row, col, curr_player.getSymbol())) {
             std::cout << "Position already filled. Try again.\n\n";

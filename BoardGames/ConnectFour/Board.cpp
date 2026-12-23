@@ -76,11 +76,11 @@ int Board::countConnected(int row, int col, int dr, int dc) const
     }
 
     int counter = 0;
-    char symbol = grid[row][col];
+    const char symbol = grid[row][col];
 
     while (1) {
-        int nextRow = row + dr;
-        int nextCol = col + dc;
+        const int nextRow = row + dr;
+        const int nextCol = col + dc;
 
         if (nextRow < 0 || nextRow >= 6 || nextCol < 0 || nextCol >= 7) {
             break;
@@ -109,39 +109,39 @@ char Board::checkWin() const
         return ' ';
     }
 
-    char symbol = grid[lastPlacedRow][lastPlacedColumn];
+    const char symbol = grid[lastPlacedRow][lastPlacedColumn];
 
-    int north = countConnected(lastPlacedRow, lastPlacedColumn, -1, 0);
-    int south = countConnected(lastPlacedRow, lastPlacedColumn, 1, 0);
+    const int north = countConnected(lastPlacedRow, lastPlacedColumn, -1, 0);
+    const int south = countConnected(lastPlacedRow, lastPlacedColumn, 1, 0);
 
-    int case1 = 1 + north + south;
+    const int case1 = 1 + north + south;
 
     if (case1 >= 4) {
         return symbol;
     }
 
-    int east = countConnected(lastPlacedRow, lastPlacedColumn, 0, 1);
-    int west = countConnected(lastPlacedRow, lastPlacedColumn, 0, -1);
+    const int east = countConnected(lastPlacedRow, lastPlacedColumn, 0, 1);
+    const int west = countConnected(lastPlacedRow, lastPlacedColumn, 0, -1);
 
-    int case2 = 1 + east + west;
+    const int case2 = 1 + east + west;
 
     if (case2 >= 4) {
         return symbol;
     }
 
-    int southeast = countConnected(lastPlacedRow, lastPlacedColumn, 1, 1);
-    int northwest = countConnected(lastPlacedRow, lastPlacedColumn, -1, -1);
+    const int southeast = countConnected(lastPlacedRow, lastPlacedColumn, 1, 1);
+    const int northwest = countConnected(lastPlacedRow, lastPlacedColumn, -1, -1);
 
-    int case3 = 1 + southeast + northwest;
+    const int case3 = 1 + southeast + northwest;
 
     if (case3 >= 4) {
         return symbol;
     }
 
-    int southwest = countConnected(lastPlacedRow, lastPlacedColumn, 1, -1);
-    int northeast = countConnected(lastPlacedRow, lastPlacedColumn, -1, 1);
+    const int southwest = countConnected(lastPlacedRow, lastPlacedColumn, 1, -1);
+    const int northeast = countConnected(lastPlacedRow, lastPlacedColumn, -1, 1);
 
-    int case4 = 1 + southwest + northeast;
+    const int case4 = 1 + southwest + northeast;
 
     if (case4 >= 4) {
         return symbol;
