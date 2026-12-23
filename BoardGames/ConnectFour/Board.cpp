@@ -11,7 +11,7 @@ void Board::reset()
     lastPlacedColumn = -1;
     lastPlacedRow = -1;
 
-    std::array<char, 7> dummy;
+    std::array<char, 7> dummy { };
     dummy.fill(' ');
 
     grid.fill(dummy);

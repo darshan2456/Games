@@ -6,12 +6,8 @@
 namespace TetrisGame {
 
 Tetris::Tetris()
-    : ground()
-    , rng(std::random_device { }())
+    : rng(std::random_device { }())
     , currentPiece(generatePiece())
-    , gameOver(false)
-    , score(0)
-    , lastFallTime(0.0)
 {
 }
 

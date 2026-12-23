@@ -27,7 +27,6 @@ TicTacToe::TicTacToe()
     : player1("Player1", 'X')
     , player2("Player2", 'O')
 {
-    this->gameover = false;
 }
 
 void TicTacToe::displayInstructions() const
@@ -76,7 +75,7 @@ bool TicTacToe::getPlayerNames()
 bool TicTacToe::playTurn(const BoardGames::Player& curr_player)
 {
     while (true) {
-        int choice;
+        int choice = 0;
 
         std::cout << curr_player.getName() << "'s turn:- ";
 
@@ -159,7 +158,7 @@ void TicTacToe::playMultiplayer()
 void TicTacToe::startGame()
 {
     while (true) {
-        int mode;
+        int mode = 0;
 
         try {
             mode = safeInputInt("\nEnter 1 for computer and 2 for multiplayer:- ", 1, 2);

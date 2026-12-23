@@ -14,7 +14,7 @@ private:
     BoardGames::Player player2;
 
     // boolean variable to maintain state of the game
-    bool gameover;
+    bool gameover = false;
 
     void displayInstructions() const;
     bool getPlayerNames();

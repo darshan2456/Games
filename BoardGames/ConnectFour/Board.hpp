@@ -6,7 +6,7 @@ namespace ConnectFourGame {
 
 class Board {
 private:
-    std::array<std::array<char, 7>, 6> grid;
+    std::array<std::array<char, 7>, 6> grid { };
     int lastPlacedRow = -1;
     int lastPlacedColumn = -1;
 

@@ -18,8 +18,8 @@ int safeInputInt(std::string_view prompt, int min, int max)
 
     std::istringstream stream(line);
 
-    int val;
-    char extra_char;
+    int val = 0;
+    char extra_char = '\0';
 
     if (!(stream >> val) || (stream >> extra_char)) {
         throw InvalidInput("Only numbers are allowed.");

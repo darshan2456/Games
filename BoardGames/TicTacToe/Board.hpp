@@ -6,7 +6,7 @@ namespace TicTacToeGame {
 
 class Board {
 private:
-    std::array<std::array<char, 3>, 3> grid;
+    std::array<std::array<char, 3>, 3> grid { };
 
 public:
     Board();

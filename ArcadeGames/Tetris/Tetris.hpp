@@ -18,10 +18,10 @@ private:
     std::mt19937 rng;
     Tetromino currentPiece;
 
-    bool gameOver;
-    int score;
+    bool gameOver = false;
+    int score = 0;
 
-    double lastFallTime;
+    double lastFallTime = 0.0;
 
     Tetromino generatePiece();
 

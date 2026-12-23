@@ -11,7 +11,7 @@ namespace TetrisGame {
 
 class Tetromino {
 private:
-    std::array<utils::Position, 4> blocks;
+    std::array<utils::Position, 4> blocks { };
     utils::Position origin;
     ShapeType type;
 

@@ -16,7 +16,7 @@ int main()
 
     while (true) {
 
-        int game_choice;
+        int game_choice = 0;
 
         try {
             game_choice

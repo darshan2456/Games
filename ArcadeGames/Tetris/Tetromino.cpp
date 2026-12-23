@@ -38,7 +38,7 @@ void Tetromino::move(utils::Direction direction) { origin = origin + direction; 
 
 std::array<utils::Position, 4> Tetromino::getAbsolutePositions() const
 {
-    std::array<utils::Position, 4> positions;
+    std::array<utils::Position, 4> positions { };
 
     for (int i = 0; i < 4; ++i) {
         positions[i] = origin + blocks[i];

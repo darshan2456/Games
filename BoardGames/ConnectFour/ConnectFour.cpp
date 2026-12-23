@@ -91,7 +91,7 @@ void ConnectFour::playMultiplayer()
         while (!gameover && !board.isFull()) {
             const BoardGames::Player& currentplayer = player1Turn ? player1 : player2;
 
-            int col;
+            int col = 0;
 
             std::cout << "\n" << currentplayer.getName() << "'s turn" << "\n\n";
 
@@ -141,7 +141,7 @@ void ConnectFour::startGame()
 
     while (true) {
 
-        int mode;
+        int mode = 0;
 
         try {
             mode = safeInputInt("\nEnter 1 for computer and 2 for multiplayer: ", 1, 2);

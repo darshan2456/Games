@@ -14,10 +14,10 @@ private:
     Ground ground;
     Snake snake;
 
-    bool gameOver;
-    int score;
+    bool gameOver = false;
+    int score = 0;
 
-    double lastMoveTime;
+    double lastMoveTime = 0.0;
 
     void handleInput();
     void update();
