@@ -21,7 +21,6 @@ public:
 
     [[nodiscard]] constexpr int height() const { return dimensions.y; }
 
-    // The corners are the last cells inside the Rect, so contains() is true for all four.
     [[nodiscard]] constexpr Vec2 topLeft() const { return origin; }
 
     [[nodiscard]] constexpr Vec2 topRight() const { return { origin.x + width() - 1, origin.y }; }

@@ -1,20 +1,30 @@
 #pragma once
 
+#include "../../utils/rect.hpp"
+#include "../../utils/vec2.hpp"
+
 #include <array>
 
 namespace ConnectFourGame {
 
 class Board {
 public:
-    static constexpr int ROWS = 6;
-    static constexpr int COLUMNS = 7;
+    static constexpr utils::Rect BOUNDS { { 0, 0 }, { 7, 6 } };
 
 private:
-    std::array<std::array<char, COLUMNS>, ROWS> grid { };
-    int lastPlacedRow = -1;
-    int lastPlacedColumn = -1;
+    static constexpr int WINNING_LENGTH = 4;
 
-    [[nodiscard]] int countConnected(int row, int col, int dr, int dc) const;
+    // outside the board, so no disc has been placed yet
+    static constexpr utils::Vec2 NOT_PLACED { -1, -1 };
+
+    std::array<std::array<char, BOUNDS.width()>, BOUNDS.height()> grid { };
+    utils::Vec2 lastPlaced = NOT_PLACED;
+
+    /// How many matching discs come right after the last placed one, going one way.
+    [[nodiscard]] int countConnectedToLast(const utils::Vec2& step) const;
+
+    /// How long the line through the last placed disc is, looking both ways.
+    [[nodiscard]] int lineLengthThroughLast(const utils::Vec2& step) const;
 
 public:
     Board();

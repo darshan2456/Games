@@ -97,7 +97,7 @@ void ConnectFour::playMultiplayer()
             std::cout << "\n" << currentplayer.getName() << "'s turn" << "\n\n";
 
             try {
-                col = safeInputInt("\nEnter column (0-6): ", 0, Board::COLUMNS - 1);
+                col = safeInputInt("\nEnter column (0-6): ", 0, Board::BOUNDS.width() - 1);
             } catch (const InvalidInput& e) {
                 std::cout << "\n" << e.what() << "\n\n";
                 std::cout << "Invalid input. Try again.\n";
