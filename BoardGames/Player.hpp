@@ -17,9 +17,9 @@ public:
     {
     }
 
-    constexpr const std::string& getName() const { return name; }
+    [[nodiscard]] constexpr const std::string& getName() const { return name; }
 
-    constexpr char getSymbol() const { return symbol; }
+    [[nodiscard]] constexpr char getSymbol() const { return symbol; }
 };
 
 } // namespace BoardGames

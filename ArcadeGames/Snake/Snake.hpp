@@ -16,10 +16,10 @@ public:
 
     void move(bool shouldGrow = false);
     void changeDirection(utils::Direction newDirection);
-    bool checkSelfCollision() const;
+    [[nodiscard]] bool checkSelfCollision() const;
     void reset();
 
-    const std::deque<utils::Position>& getBody() const;
+    [[nodiscard]] const std::deque<utils::Position>& getBody() const;
 };
 
 }

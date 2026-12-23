@@ -16,13 +16,13 @@ private:
 public:
     Ground();
 
-    bool isValidPosition(const Tetromino& piece) const;
+    [[nodiscard]] bool isValidPosition(const Tetromino& piece) const;
 
     void lockPiece(const Tetromino& piece);
 
     int clearCompletedRows();
 
-    const std::array<std::array<int, GRID_WIDTH>, GRID_HEIGHT>& getGrid() const;
+    [[nodiscard]] const std::array<std::array<int, GRID_WIDTH>, GRID_HEIGHT>& getGrid() const;
 };
 
 }

@@ -20,11 +20,11 @@ public:
 
     void move(utils::Direction direction);
 
-    std::array<utils::Position, 4> getAbsolutePositions() const;
+    [[nodiscard]] std::array<utils::Position, 4> getAbsolutePositions() const;
 
     void rotate();
 
-    ShapeType getType() const;
+    [[nodiscard]] ShapeType getType() const;
 };
 
 }

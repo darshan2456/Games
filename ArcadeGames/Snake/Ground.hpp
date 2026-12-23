@@ -19,12 +19,12 @@ public:
     Ground(int columns = 40, int rows = 30);
     bool spawnFood(const std::deque<utils::Position>& snakeBody);
 
-    utils::Position getFoodPosition() const;
+    [[nodiscard]] utils::Position getFoodPosition() const;
 
-    int getColumns() const;
-    int getRows() const;
+    [[nodiscard]] int getColumns() const;
+    [[nodiscard]] int getRows() const;
 
-    bool isInside(utils::Position position) const;
+    [[nodiscard]] bool isInside(utils::Position position) const;
 };
 
 }

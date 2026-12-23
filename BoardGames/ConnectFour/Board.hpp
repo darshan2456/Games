@@ -10,14 +10,14 @@ private:
     int lastPlacedRow = -1;
     int lastPlacedColumn = -1;
 
-    int countConnected(int row, int col, int dr, int dc) const;
+    [[nodiscard]] int countConnected(int row, int col, int dr, int dc) const;
 
 public:
     Board();
     void display() const;
     bool dropDisk(int col, char symbol);
-    bool isFull() const;
-    char checkWin() const;
+    [[nodiscard]] bool isFull() const;
+    [[nodiscard]] char checkWin() const;
     void reset();
 };
 
