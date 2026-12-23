@@ -1,5 +1,6 @@
 #include "Board.hpp"
 #include <algorithm>
+#include <array>
 #include <iostream>
 
 namespace ConnectFourGame {

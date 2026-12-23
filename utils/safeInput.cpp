@@ -1,5 +1,6 @@
 #include "safeInput.hpp"
 
+#include <cstddef>
 #include <iostream>
 #include <sstream>
 #include <string>

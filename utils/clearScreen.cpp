@@ -1,3 +1,5 @@
+#include "clearScreen.hpp"
+
 #include <iostream>
 
 #ifdef _WIN32

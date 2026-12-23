@@ -1,4 +1,6 @@
 #include "Tetromino.hpp"
+#include "../../utils/direction.hpp"
+#include "../../utils/position.hpp"
 #include "Types.hpp"
 #include <algorithm>
 #include <array>

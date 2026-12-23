@@ -1,5 +1,9 @@
 #include "Tetris.hpp"
+#include "../../utils/direction.hpp"
+#include "../../utils/position.hpp"
+#include "Ground.hpp"
 #include "Tetromino.hpp"
+#include "Types.hpp"
 #include <random>
 #include <raylib.h>
 

@@ -1,8 +1,8 @@
 #include "Ground.hpp"
 #include "../../utils/position.hpp"
+#include "Tetromino.hpp"
 #include <algorithm>
 #include <array>
-#include <iostream>
 
 namespace TetrisGame {
 
