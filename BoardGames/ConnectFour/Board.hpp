@@ -5,8 +5,12 @@
 namespace ConnectFourGame {
 
 class Board {
+public:
+    static constexpr int ROWS = 6;
+    static constexpr int COLUMNS = 7;
+
 private:
-    std::array<std::array<char, 7>, 6> grid { };
+    std::array<std::array<char, COLUMNS>, ROWS> grid { };
     int lastPlacedRow = -1;
     int lastPlacedColumn = -1;
 

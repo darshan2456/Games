@@ -11,7 +11,7 @@ void Board::reset()
     lastPlacedColumn = -1;
     lastPlacedRow = -1;
 
-    std::array<char, 7> dummy { };
+    std::array<char, COLUMNS> dummy { };
     dummy.fill(' ');
 
     grid.fill(dummy);
@@ -51,11 +51,11 @@ bool Board::isFull() const
 bool Board::dropDisk(int col, char symbol)
 {
 
-    if (col < 0 || col > 6) {
+    if (col < 0 || col >= COLUMNS) {
         return false;
     }
 
-    for (int i = 5; i >= 0; i--) {
+    for (int i = ROWS - 1; i >= 0; i--) {
         if (grid[i][col] == ' ') {
             grid[i][col] = symbol;
 
@@ -71,7 +71,7 @@ bool Board::dropDisk(int col, char symbol)
 // helper function for checkWin
 int Board::countConnected(int row, int col, int dr, int dc) const
 {
-    if (row < 0 || row >= 6 || col < 0 || col >= 7) {
+    if (row < 0 || row >= ROWS || col < 0 || col >= COLUMNS) {
         return 0;
     }
 
@@ -82,7 +82,7 @@ int Board::countConnected(int row, int col, int dr, int dc) const
         const int nextRow = row + dr;
         const int nextCol = col + dc;
 
-        if (nextRow < 0 || nextRow >= 6 || nextCol < 0 || nextCol >= 7) {
+        if (nextRow < 0 || nextRow >= ROWS || nextCol < 0 || nextCol >= COLUMNS) {
             break;
         }
 

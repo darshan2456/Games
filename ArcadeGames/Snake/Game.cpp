@@ -5,15 +5,16 @@
 namespace SnakeGame {
 
 Game::Game()
-    : ground(40, 30)
+    : ground(COLUMNS, ROWS)
 {
     ground.spawnFood(snake.getBody());
 }
 
 void Game::run()
 {
-    InitWindow(800, 600, "Snake");
+    InitWindow(COLUMNS * CELL_SIZE, ROWS * CELL_SIZE, "Snake");
 
+    // NOLINTNEXTLINE(*-magic-numbers)
     SetTargetFPS(60);
 
     while (!WindowShouldClose()) {
@@ -66,7 +67,7 @@ void Game::update()
 
     // check if snake ate the food
     if (head == ground.getFoodPosition()) {
-        score += 10;
+        score += POINTS_PER_FOOD;
 
         // we pass true to the shouldGrow argument so snake size grows.
         snake.move(true);
@@ -113,9 +114,11 @@ void Game::draw()
             i == 0 ? LIME : GREEN);
     }
 
+    // NOLINTNEXTLINE(*-magic-numbers)
     DrawText(TextFormat("Score: %d", score), 10, 10, 20, WHITE);
 
     if (gameOver) {
+        // NOLINTNEXTLINE(*-magic-numbers)
         DrawText("Game Over", 330, 280, 30, RED);
     }
 

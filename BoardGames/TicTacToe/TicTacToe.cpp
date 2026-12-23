@@ -14,7 +14,7 @@ namespace {
     {
         while (true) {
             try {
-                return safeInputString(prompt, 20);
+                return safeInputString(prompt, BoardGames::Player::MAX_NAME_LENGTH);
             } catch (const InvalidInput& e) {
                 std::cout << "\n" << e.what() << "\n";
             }
@@ -80,6 +80,7 @@ bool TicTacToe::playTurn(const BoardGames::Player& curr_player)
         std::cout << curr_player.getName() << "'s turn:- ";
 
         try {
+            // NOLINTNEXTLINE(*-magic-numbers)
             choice = safeInputInt("\nEnter here:- ", 1, 9);
         } catch (const InvalidInput& e) {
             std::cout << "\n" << e.what() << "\n\n";

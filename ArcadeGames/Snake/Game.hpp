@@ -8,7 +8,10 @@ namespace SnakeGame {
 
 class Game {
 private:
+    static constexpr int COLUMNS = 40;
+    static constexpr int ROWS = 30;
     static constexpr int CELL_SIZE = 20;
+    static constexpr int POINTS_PER_FOOD = 10;
     static constexpr double MOVE_INTERVAL = 0.20;
 
     Ground ground;

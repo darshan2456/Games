@@ -11,6 +11,9 @@ namespace TetrisGame {
 
 class Tetromino {
 private:
+    // The middle of the grid.
+    static constexpr int SPAWN_COLUMN = 7;
+
     std::array<utils::Position, 4> blocks { };
     utils::Position origin;
     ShapeType type;

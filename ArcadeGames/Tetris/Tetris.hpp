@@ -11,6 +11,7 @@ namespace TetrisGame {
 class Tetris {
 private:
     static constexpr int CELL_SIZE = 20;
+    static constexpr int POINTS_PER_ROW = 100;
     static constexpr double FALL_INTERVAL = 0.2;
 
     Ground ground;

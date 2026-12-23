@@ -16,7 +16,7 @@ private:
     std::mt19937 rng;
 
 public:
-    Ground(int columns = 40, int rows = 30);
+    Ground(int columns, int rows);
     bool spawnFood(const std::deque<utils::Position>& snakeBody);
 
     [[nodiscard]] utils::Position getFoodPosition() const;

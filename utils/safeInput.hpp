@@ -36,4 +36,4 @@ public:
 };
 
 int safeInputInt(std::string_view prompt, int min, int max);
-std::string safeInputString(std::string_view prompt, std::size_t max_length = 20);
+std::string safeInputString(std::string_view prompt, std::size_t max_length);

@@ -75,6 +75,7 @@ void Tetris::run()
 {
     InitWindow(GRID_WIDTH * CELL_SIZE, GRID_HEIGHT * CELL_SIZE, "Tetris");
 
+    // NOLINTNEXTLINE(*-magic-numbers)
     SetTargetFPS(60);
 
     lastFallTime = GetTime();
@@ -97,7 +98,7 @@ void Tetris::run()
         }
         // update return true means tetromino locked onto the grid
         if (update()) {
-            score += ground.clearCompletedRows() * 100;
+            score += ground.clearCompletedRows() * POINTS_PER_ROW;
 
             currentPiece = generatePiece();
 
@@ -121,6 +122,7 @@ void Tetris::draw()
 
     const auto& grid = ground.getGrid();
 
+    // NOLINTNEXTLINE(*-magic-numbers)
     DrawText(TextFormat("Score: %d", score), 10, 10, 20, WHITE);
 
     // main rendering loop

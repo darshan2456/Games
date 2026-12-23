@@ -44,9 +44,11 @@ void Snake::reset()
 {
     body.clear();
 
+    // NOLINTBEGIN(*-magic-numbers)
     body.push_back({ 10, 10 });
     body.push_back({ 9, 10 });
     body.push_back({ 8, 10 });
+    // NOLINTEND(*-magic-numbers)
 
     direction = utils::Direction::RIGHT;
 }

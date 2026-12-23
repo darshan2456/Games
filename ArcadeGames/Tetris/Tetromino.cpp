@@ -6,7 +6,7 @@
 namespace TetrisGame {
 
 Tetromino::Tetromino(ShapeType type)
-    : origin { 7, 0 }
+    : origin { SPAWN_COLUMN, 0 }
     , type(type)
 {
 

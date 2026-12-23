@@ -1,11 +1,15 @@
 #pragma once
 
+#include <cstddef>
 #include <string>
 #include <string_view>
 
 namespace BoardGames {
 
 class Player {
+public:
+    static constexpr std::size_t MAX_NAME_LENGTH = 20;
+
 private:
     std::string name;
     char symbol;
