@@ -1,0 +1,24 @@
+# Everything on, minus the groups written for other projects' rules.
+Checks: >
+  *,
+  -abseil-*,
+  -altera-*,
+  -android-*,
+  -boost-*,
+  -darwin-*,
+  -fuchsia-*,
+  -google-*,
+  -linuxkernel-*,
+  -llvm-*,
+  -llvmlibc-*,
+  -mpi-*,
+  -objc-*,
+  -openmp-*,
+  -zircon-*,
+  -modernize-use-trailing-return-type,
+  -portability-avoid-pragma-once
+
+# Our own headers only, not raylib's.
+HeaderFilterRegex: '(ArcadeGames|BoardGames|utils)/.*\.hpp$'
+
+FormatStyle: file
