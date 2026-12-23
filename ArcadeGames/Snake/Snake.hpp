@@ -1,6 +1,5 @@
 #pragma once
 
-#include "../../utils/direction.hpp"
 #include "../../utils/vec2.hpp"
 #include <deque>
 
@@ -9,13 +8,13 @@ namespace SnakeGame {
 class Snake {
 private:
     std::deque<utils::Vec2> body;
-    utils::Direction direction;
+    utils::Vec2 direction;
 
 public:
     Snake();
 
     void move(bool shouldGrow = false);
-    void changeDirection(utils::Direction newDirection);
+    void changeDirection(const utils::Vec2& newDirection);
     [[nodiscard]] bool checkSelfCollision() const;
     void reset();
 

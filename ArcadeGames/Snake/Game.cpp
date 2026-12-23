@@ -38,13 +38,13 @@ void Game::handleInput()
     }
 
     if (IsKeyPressed(KEY_UP) || IsKeyPressed(KEY_W)) {
-        snake.changeDirection(utils::Direction::UP);
+        snake.changeDirection(utils::Vec2::NORTH);
     } else if (IsKeyPressed(KEY_DOWN) || IsKeyPressed(KEY_S)) {
-        snake.changeDirection(utils::Direction::DOWN);
+        snake.changeDirection(utils::Vec2::SOUTH);
     } else if (IsKeyPressed(KEY_LEFT) || IsKeyPressed(KEY_A)) {
-        snake.changeDirection(utils::Direction::LEFT);
+        snake.changeDirection(utils::Vec2::WEST);
     } else if (IsKeyPressed(KEY_RIGHT) || IsKeyPressed(KEY_D)) {
-        snake.changeDirection(utils::Direction::RIGHT);
+        snake.changeDirection(utils::Vec2::EAST);
     }
 }
 

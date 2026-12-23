@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../../utils/direction.hpp"
+#include "../../utils/vec2.hpp"
 #include "Ground.hpp"
 #include "Tetromino.hpp"
 #include "Types.hpp"
@@ -26,7 +26,7 @@ private:
 
     Tetromino generatePiece();
 
-    bool tryMove(utils::Direction direction);
+    bool tryMove(const utils::Vec2& direction);
     bool tryRotate();
     bool update();
     void draw();

@@ -1,5 +1,4 @@
 #include "Snake.hpp"
-#include "../../utils/direction.hpp"
 #include "../../utils/vec2.hpp"
 #include <algorithm>
 #include <deque>
@@ -7,14 +6,14 @@
 namespace SnakeGame {
 
 Snake::Snake()
-    : direction(utils::Direction::RIGHT)
+    : direction(utils::Vec2::EAST)
 {
     reset();
 }
 
 void Snake::move(bool shouldGrow)
 {
-    const utils::Vec2 newhead = body.front() + utils::Vec2(direction);
+    const utils::Vec2 newhead = body.front() + direction;
 
     body.push_front(newhead);
 
@@ -23,7 +22,7 @@ void Snake::move(bool shouldGrow)
     }
 }
 
-void Snake::changeDirection(utils::Direction newDirection)
+void Snake::changeDirection(const utils::Vec2& newDirection)
 {
 
     // prevents snake from reversing direction directly
@@ -50,7 +49,7 @@ void Snake::reset()
     body.push_back({ 8, 10 });
     // NOLINTEND(*-magic-numbers)
 
-    direction = utils::Direction::RIGHT;
+    direction = utils::Vec2::EAST;
 }
 
 const std::deque<utils::Vec2>& Snake::getBody() const { return body; }

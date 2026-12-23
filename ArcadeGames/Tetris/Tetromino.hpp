@@ -1,7 +1,6 @@
 
 #pragma once
 
-#include "../../utils/direction.hpp"
 #include "../../utils/vec2.hpp"
 #include "Types.hpp"
 
@@ -21,7 +20,7 @@ private:
 public:
     explicit Tetromino(ShapeType type);
 
-    void move(utils::Direction direction);
+    void move(const utils::Vec2& direction);
 
     [[nodiscard]] std::array<utils::Vec2, 4> getAbsolutePositions() const;
 

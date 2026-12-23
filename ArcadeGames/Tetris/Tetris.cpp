@@ -1,5 +1,4 @@
 #include "Tetris.hpp"
-#include "../../utils/direction.hpp"
 #include "../../utils/vec2.hpp"
 #include "Ground.hpp"
 #include "Tetromino.hpp"
@@ -24,7 +23,7 @@ Tetromino Tetris::generatePiece()
     return Tetromino(type);
 }
 
-bool Tetris::tryMove(utils::Direction direction)
+bool Tetris::tryMove(const utils::Vec2& direction)
 {
     Tetromino candidate = currentPiece;
 
@@ -65,7 +64,7 @@ bool Tetris::update()
 
     lastFallTime = currentTime;
 
-    if (tryMove(utils::Direction::DOWN)) {
+    if (tryMove(utils::Vec2::SOUTH)) {
         return false;
     }
 
@@ -86,19 +85,19 @@ void Tetris::run()
 
     while (!WindowShouldClose() && !gameOver) {
         if (IsKeyPressed(KEY_LEFT)) {
-            tryMove(utils::Direction::LEFT);
+            tryMove(utils::Vec2::WEST);
         }
         if (IsKeyPressed(KEY_RIGHT)) {
-            tryMove(utils::Direction::RIGHT);
+            tryMove(utils::Vec2::EAST);
         }
         if (IsKeyPressed(KEY_W)) {
             tryRotate();
         }
         if (IsKeyPressed(KEY_A)) {
-            tryMove(utils::Direction::LEFT);
+            tryMove(utils::Vec2::WEST);
         }
         if (IsKeyPressed(KEY_D)) {
-            tryMove(utils::Direction::RIGHT);
+            tryMove(utils::Vec2::EAST);
         }
         // update return true means tetromino locked onto the grid
         if (update()) {

@@ -1,5 +1,4 @@
 #include "Tetromino.hpp"
-#include "../../utils/direction.hpp"
 #include "../../utils/vec2.hpp"
 #include "Types.hpp"
 #include <algorithm>
@@ -36,7 +35,7 @@ Tetromino::Tetromino(ShapeType type)
     }
 }
 
-void Tetromino::move(utils::Direction direction) { origin = origin + utils::Vec2(direction); }
+void Tetromino::move(const utils::Vec2& direction) { origin = origin + direction; }
 
 std::array<utils::Vec2, 4> Tetromino::getAbsolutePositions() const
 {
