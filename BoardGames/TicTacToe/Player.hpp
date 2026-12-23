@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <string_view>
 
 namespace TicTacToeGame {
 
@@ -10,9 +11,9 @@ private:
     char symbol;
 
 public:
-    Player(const std::string& name, char symbol);
+    Player(std::string_view name, char symbol);
     // getter methods
-    std::string getName() const;
+    std::string_view getName() const;
     char getSymbol() const;
 };
 

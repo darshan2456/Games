@@ -3,8 +3,9 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include <string_view>
 
-int safeInputInt(int& input, const std::string& prompt, int min, int max)
+int safeInputInt(int& input, std::string_view prompt, int min, int max)
 {
 
     std::cout << prompt;
@@ -40,7 +41,7 @@ int safeInputInt(int& input, const std::string& prompt, int min, int max)
     return 1;
 }
 
-int safeInputString(std::string& input, const std::string& prompt, std::size_t max_length)
+int safeInputString(std::string& input, std::string_view prompt, std::size_t max_length)
 {
 
     std::cout << prompt;

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <string_view>
 
 namespace ConnectFourGame {
 
@@ -10,8 +11,8 @@ private:
     char symbol;
 
 public:
-    Player(const std::string& name, char symbol);
-    std::string getName() const;
+    Player(std::string_view name, char symbol);
+    std::string_view getName() const;
     char getSymbol() const;
 };
 
