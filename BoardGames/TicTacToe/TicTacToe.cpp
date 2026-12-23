@@ -30,6 +30,7 @@ TicTacToe::TicTacToe()
 {
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void TicTacToe::displayInstructions() const
 {
     std::cout << "\n===================================\n\n";
@@ -108,6 +109,7 @@ bool TicTacToe::playTurn(const BoardGames::Player& curr_player)
     }
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void TicTacToe::playComputer() { std::cout << "\nComing soon.....\n\n"; }
 
 void TicTacToe::playMultiplayer()

@@ -30,6 +30,7 @@ ConnectFour::ConnectFour()
 {
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void ConnectFour::displayInstructions()
 {
     std::cout << "\n===================================\n\n";
@@ -134,6 +135,7 @@ void ConnectFour::playMultiplayer()
     }
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 void ConnectFour::playComputer() { std::cout << "\nComputer mode coming soon...\n\n"; }
 
 void ConnectFour::startGame()

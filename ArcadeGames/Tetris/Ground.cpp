@@ -12,25 +12,12 @@ bool Ground::isValidPosition(const Tetromino& piece) const
 {
     const auto positions = piece.getAbsolutePositions();
 
-    for (const utils::Position& block : positions) {
-        if (block.x < 0 || block.x >= GRID_WIDTH) {
-            return false;
-        }
+    return std::all_of(positions.begin(), positions.end(), [this](const utils::Position& block) {
+        const bool insideWalls = block.x >= 0 && block.x < GRID_WIDTH && block.y < GRID_HEIGHT;
 
-        if (block.y >= GRID_HEIGHT) {
-            return false;
-        }
-
-        if (block.y < 0) {
-            continue;
-        }
-
-        if (grid[block.y][block.x] != 0) {
-            return false;
-        }
-    }
-
-    return true;
+        // blocks above the top of the grid have nothing to hit yet
+        return insideWalls && (block.y < 0 || grid[block.y][block.x] == 0);
+    });
 }
 
 void Ground::lockPiece(const Tetromino& piece)

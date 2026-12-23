@@ -30,7 +30,7 @@ public:
     }
 
     /// One step in this direction, e.g. LEFT is { -1, 0 }.
-    constexpr operator Position() const
+    explicit constexpr operator Position() const
     {
         switch (type) {
         case Type::UP:

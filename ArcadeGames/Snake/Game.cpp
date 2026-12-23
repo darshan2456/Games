@@ -115,7 +115,7 @@ void Game::draw()
             i == 0 ? LIME : GREEN);
     }
 
-    // NOLINTNEXTLINE(*-magic-numbers)
+    // NOLINTNEXTLINE(*-magic-numbers,*-vararg)
     DrawText(TextFormat("Score: %d", score), 10, 10, 20, WHITE);
 
     if (gameOver) {

@@ -19,7 +19,7 @@ Tetromino Tetris::generatePiece()
 {
     std::uniform_int_distribution<int> dist(0, 4);
 
-    const ShapeType type = static_cast<ShapeType>(dist(rng));
+    const auto type = static_cast<ShapeType>(dist(rng));
 
     return Tetromino(type);
 }
@@ -126,7 +126,7 @@ void Tetris::draw()
 
     const auto& grid = ground.getGrid();
 
-    // NOLINTNEXTLINE(*-magic-numbers)
+    // NOLINTNEXTLINE(*-magic-numbers,*-vararg)
     DrawText(TextFormat("Score: %d", score), 10, 10, 20, WHITE);
 
     // main rendering loop

@@ -36,7 +36,7 @@ Tetromino::Tetromino(ShapeType type)
     }
 }
 
-void Tetromino::move(utils::Direction direction) { origin = origin + direction; }
+void Tetromino::move(utils::Direction direction) { origin = origin + utils::Position(direction); }
 
 std::array<utils::Position, 4> Tetromino::getAbsolutePositions() const
 {

@@ -61,12 +61,8 @@ bool Board::checkWinner(char symbol) const
     }
 
     // diagonal wise checking
-    if ((grid[0][0] == symbol && grid[1][1] == symbol && grid[2][2] == symbol)
-        || (grid[0][2] == symbol && grid[1][1] == symbol && grid[2][0] == symbol)) {
-        return true;
-    }
-
-    return false;
+    return (grid[0][0] == symbol && grid[1][1] == symbol && grid[2][2] == symbol)
+        || (grid[0][2] == symbol && grid[1][1] == symbol && grid[2][0] == symbol);
 }
 
 bool Board::isFull() const

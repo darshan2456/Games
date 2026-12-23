@@ -19,7 +19,7 @@ private:
     ShapeType type;
 
 public:
-    Tetromino(ShapeType type);
+    explicit Tetromino(ShapeType type);
 
     void move(utils::Direction direction);
 
