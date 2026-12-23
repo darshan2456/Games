@@ -1,32 +1,27 @@
 #pragma once
 
-#include "Position.hpp"
+#include "utils/rect.hpp"
+#include "utils/vec2.hpp"
 
 #include <deque>
 #include <random>
 
-
 namespace SnakeGame {
 
-class Ground{
-    private:
-        int columns;
-        int rows;
+class Ground {
+private:
+    utils::Rect bounds;
 
-        Position food;
-        std::mt19937 rng;
+    utils::Vec2 food;
+    std::mt19937 rng;
 
-    public:
-        Ground(int columns=40, int rows=30);
-        bool spawnFood(const std::deque<Position>& snakeBody);
+public:
+    explicit Ground(const utils::Rect& bounds);
+    bool spawnFood(const std::deque<utils::Vec2>& snakeBody);
 
-        Position getFoodPosition() const;
+    [[nodiscard]] utils::Vec2 getFoodPosition() const;
 
-        int getColumns() const;
-        int getRows() const;
-
-        bool isInside(Position position) const;
+    [[nodiscard]] const utils::Rect& getBounds() const;
 };
-
 
 }

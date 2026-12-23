@@ -1,60 +1,41 @@
 #include "Ground.hpp"
-#include "Types.hpp"
+#include "Tetromino.hpp"
+#include "utils/vec2.hpp"
+#include <algorithm>
 #include <array>
-#include <iostream>
 
 namespace TetrisGame {
 
 Ground::Ground() = default;
 
-bool Ground::isValidPosition(const Tetromino &piece) const{
-    auto positions=piece.getAbsolutePositions();
+bool Ground::isValidPosition(const Tetromino& piece) const
+{
+    const auto positions = piece.getAbsolutePositions();
 
-    for(const Position& block : positions){
-        if(block.x < 0 || block.x >= GRID_WIDTH){
-            return false;
-        }
-
-        if(block.y >= GRID_HEIGHT){
-            return false;
-        }
-
-        if(block.y<0){
-            continue;
-        }
-
-        if(grid[block.y][block.x]!=0){
-            return false;
-        }
-    }
-
-    return true;
+    return std::all_of(positions.begin(), positions.end(), [this](const utils::Vec2& block) {
+        return GRID_BOUNDS.contains(block) && grid[block.y][block.x] == 0;
+    });
 }
 
-void Ground::lockPiece(const Tetromino &piece){
-    auto positions=piece.getAbsolutePositions();
+void Ground::lockPiece(const Tetromino& piece)
+{
+    const auto positions = piece.getAbsolutePositions();
 
-    for(const Position& block : positions){
-        if(block.y >=0 && block.y <GRID_HEIGHT && block.x >= 0 &&  block.x < GRID_WIDTH){
-            grid[block.y][block.x]=1;
+    for (const utils::Vec2& block : positions) {
+        if (GRID_BOUNDS.contains(block)) {
+            grid[block.y][block.x] = 1;
         }
     }
-
 }
 
-int Ground::clearCompletedRows() {
+int Ground::clearCompletedRows()
+{
     int clearedRows = 0;
 
-    for (int row = GRID_HEIGHT - 1; row >= 0; --row) {
+    for (int row = GRID_BOUNDS.height() - 1; row >= 0; --row) {
 
-        bool complete = true;
-
-        for (int col = 0; col < GRID_WIDTH; ++col) {
-            if (grid[row][col] == 0) {
-                complete = false;
-                break;
-            }
-        }
+        // a row is complete when it has no empty cell
+        const bool complete = std::find(grid[row].begin(), grid[row].end(), 0) == grid[row].end();
 
         if (complete) {
             ++clearedRows;
@@ -74,7 +55,9 @@ int Ground::clearCompletedRows() {
     return clearedRows;
 }
 
-const std::array<std::array<int, GRID_WIDTH>, GRID_HEIGHT>&  Ground::getGrid() const{
+const std::array<std::array<int, GRID_BOUNDS.width()>, GRID_BOUNDS.height()>&
+Ground::getGrid() const
+{
     return grid;
 }
 

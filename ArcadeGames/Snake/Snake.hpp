@@ -1,32 +1,24 @@
 #pragma once
 
-#include "Position.hpp"
+#include "utils/vec2.hpp"
 #include <deque>
 
 namespace SnakeGame {
 
+class Snake {
+private:
+    std::deque<utils::Vec2> body;
+    utils::Vec2 direction;
 
-enum class Direction {
-    UP,
-    DOWN,
-    LEFT,
-    RIGHT
+public:
+    Snake();
+
+    void move(bool shouldGrow = false);
+    void changeDirection(const utils::Vec2& newDirection);
+    [[nodiscard]] bool checkSelfCollision() const;
+    void reset();
+
+    [[nodiscard]] const std::deque<utils::Vec2>& getBody() const;
 };
-
-class Snake{
-    private:
-        std::deque<Position> body;
-        Direction direction;
-    public:
-        Snake();
-
-        void move(bool shouldGrow=false);
-        void changeDirection(Direction newDirection);
-        bool checkSelfCollision() const;
-        void reset();
-
-        const std::deque<Position>& getBody() const;
-};
-
 
 }

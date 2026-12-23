@@ -1,31 +1,29 @@
 #pragma once
 
-#include "Types.hpp"
 #include "Tetromino.hpp"
+#include "Types.hpp"
+#include "utils/rect.hpp"
 #include <array>
 
 namespace TetrisGame {
 
-constexpr int GRID_WIDTH=15;
-constexpr int GRID_HEIGHT=30;
+constexpr utils::Rect GRID_BOUNDS { { 0, 0 }, { 15, 30 } };
 
-class Ground{
-    private:
+class Ground {
+private:
+    std::array<std::array<int, GRID_BOUNDS.width()>, GRID_BOUNDS.height()> grid { };
 
-        std::array<std::array<int, GRID_WIDTH>, GRID_HEIGHT> grid{};
+public:
+    Ground();
 
+    [[nodiscard]] bool isValidPosition(const Tetromino& piece) const;
 
-    public:
-        Ground();
+    void lockPiece(const Tetromino& piece);
 
-        bool isValidPosition(const Tetromino& piece) const;
+    int clearCompletedRows();
 
-        void lockPiece(const Tetromino& piece);
-
-        int clearCompletedRows();
-
-        const std::array<std::array<int, GRID_WIDTH>, GRID_HEIGHT>&  getGrid() const;
-
+    [[nodiscard]] const std::array<std::array<int, GRID_BOUNDS.width()>, GRID_BOUNDS.height()>&
+    getGrid() const;
 };
 
 }

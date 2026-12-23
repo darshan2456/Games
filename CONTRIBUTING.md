@@ -71,13 +71,14 @@ Use clear and concise commit messages in the following format:
 - Give each class a clear responsibility. For example, a tetromino can calculate its rotated coordinates, the ground can check whether they fit, and the game can decide whether to accept the rotation.
 - Mark member functions const when they only read object state. Prefer standard containers and automatic resource management over manual allocation.
 - Reuse the input validation helpers in utils/ for terminal prompts. Keep game-specific controls inside the game.
+- Write #include paths from the project root, e.g. "utils/vec2.hpp". Files in the same directory can be included by name.
 - Match the exact case of filenames in #include directives. A mismatch can go unnoticed on Windows and break compilation on Linux.
 
 ## Adding a New Game
 1. Discuss the rules first. Open an issue describing the objective, controls, end conditions and what you plan to include in the first version.
 2. Create a directory under BoardGames/ or ArcadeGames/. Keep the game's classes and assets together.
 3. Provide a single entry point for the launcher. When the player quits, release any resources the game owns and return to the main menu.
-4. Register the source files. Add the new directory's *.cpp pattern to SRCS in makefile.
+4. Register the source files. Add the new .cpp files to add_executable in CMakeLists.txt.
 5. Update main.cpp. Include the game header, add the menu option, update the upper bound passed to safeInputInt and add the corresponding switch case. Keep -1 available to exit.
 6. Document the controls in the README. If you include third-party assets, credit the creator and include the applicable licence.
 

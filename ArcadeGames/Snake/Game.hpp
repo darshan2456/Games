@@ -1,32 +1,33 @@
 #pragma once
 
-#include "Position.hpp"
 #include "Ground.hpp"
 #include "Snake.hpp"
+#include "utils/rect.hpp"
 
 namespace SnakeGame {
 
-class Game{
-    private:
-        static constexpr int CELL_SIZE=20;
-        static constexpr double MOVE_INTERVAL=0.20;
+class Game {
+private:
+    static constexpr utils::Rect BOUNDS { { 0, 0 }, { 40, 30 } };
+    static constexpr int CELL_SIZE = 20;
+    static constexpr int POINTS_PER_FOOD = 10;
+    static constexpr double MOVE_INTERVAL = 0.20;
 
-        Ground ground;
-        Snake snake;
+    Ground ground;
+    Snake snake;
 
-        bool gameOver;
-        int score;
+    bool gameOver = false;
+    int score = 0;
 
-        double lastMoveTime;
+    double lastMoveTime = 0.0;
 
-        void handleInput();
-        void update();
-        void draw();
+    void handleInput();
+    void update();
+    void draw();
 
-    public:
-
-        Game();
-        void run();
+public:
+    Game();
+    void run();
 };
 
 }

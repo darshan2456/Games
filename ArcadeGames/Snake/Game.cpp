@@ -1,23 +1,27 @@
 #include "Game.hpp"
-#include "raylib.h"
+#include "utils/vec2.hpp"
 #include <cstddef>
+#include <raylib.h>
 
 namespace SnakeGame {
 
-
-Game::Game() : ground(40,30), snake(), gameOver(false), score(0), lastMoveTime(0.0){
+Game::Game()
+    : ground(BOUNDS)
+{
     ground.spawnFood(snake.getBody());
 }
 
-void Game::run(){
-    InitWindow(800, 600, "Snake");
+void Game::run()
+{
+    InitWindow(BOUNDS.width() * CELL_SIZE, BOUNDS.height() * CELL_SIZE, "Snake");
 
+    // NOLINTNEXTLINE(*-magic-numbers)
     SetTargetFPS(60);
 
-    while(!WindowShouldClose()){
+    while (!WindowShouldClose()) {
         handleInput();
 
-        if(!gameOver){
+        if (!gameOver) {
             update();
         }
 
@@ -27,100 +31,99 @@ void Game::run(){
     CloseWindow();
 }
 
-void Game::handleInput(){
-    if(gameOver){
+void Game::handleInput()
+{
+    if (gameOver) {
         return;
     }
 
     if (IsKeyPressed(KEY_UP) || IsKeyPressed(KEY_W)) {
-    snake.changeDirection(Direction::UP);
-    }
-    else if (IsKeyPressed(KEY_DOWN) || IsKeyPressed(KEY_S)) {
-        snake.changeDirection(Direction::DOWN);
-    }
-    else if (IsKeyPressed(KEY_LEFT) || IsKeyPressed(KEY_A)) {
-        snake.changeDirection(Direction::LEFT);
-    }
-    else if (IsKeyPressed(KEY_RIGHT) || IsKeyPressed(KEY_D)) {
-        snake.changeDirection(Direction::RIGHT);
+        snake.changeDirection(utils::Vec2::NORTH);
+    } else if (IsKeyPressed(KEY_DOWN) || IsKeyPressed(KEY_S)) {
+        snake.changeDirection(utils::Vec2::SOUTH);
+    } else if (IsKeyPressed(KEY_LEFT) || IsKeyPressed(KEY_A)) {
+        snake.changeDirection(utils::Vec2::WEST);
+    } else if (IsKeyPressed(KEY_RIGHT) || IsKeyPressed(KEY_D)) {
+        snake.changeDirection(utils::Vec2::EAST);
     }
 }
 
-void Game::update(){
-    double currentTime=GetTime();
+void Game::update()
+{
+    const double currentTime = GetTime();
 
-    if(currentTime-lastMoveTime < MOVE_INTERVAL){
+    if (currentTime - lastMoveTime < MOVE_INTERVAL) {
         return;
     }
 
-    lastMoveTime=currentTime;
+    lastMoveTime = currentTime;
 
+    const utils::Vec2& head = snake.getBody().front();
 
-    const Position& head=snake.getBody().front();
-
-    //check whether snake hit a wall
-    if(!ground.isInside(head)){
-        gameOver=true;
+    // check whether snake hit a wall
+    if (!ground.getBounds().contains(head)) {
+        gameOver = true;
         return;
     }
 
-    //check if snake ate the food
-    if(head.x==ground.getFoodPosition().x && head.y==ground.getFoodPosition().y){
-        score+=10;
+    // check if snake ate the food
+    if (head == ground.getFoodPosition()) {
+        score += POINTS_PER_FOOD;
 
-        //we pass true to the shouldGrow argument so snake size grows.
+        // we pass true to the shouldGrow argument so snake size grows.
         snake.move(true);
 
-        //this means no cell available to generate food
-        if(!ground.spawnFood(snake.getBody())){
-            gameOver=true;
+        // this means no cell available to generate food
+        if (!ground.spawnFood(snake.getBody())) {
+            gameOver = true;
         }
     }
-    //moving the snake without growing the size
-    else{
+    // moving the snake without growing the size
+    else {
         snake.move();
     }
 
-
-    //check for collision of snake with itself
-    if(snake.checkSelfCollision()){
-        gameOver=true;
+    // check for collision of snake with itself
+    if (snake.checkSelfCollision()) {
+        gameOver = true;
     }
 }
 
-//visual rendering of the ground, snake and food
-void Game::draw(){
+// visual rendering of the ground, snake and food
+void Game::draw()
+{
     BeginDrawing();
 
     ClearBackground(BLACK);
 
-    //draw ground grid
-    for(int i=0;i<ground.getColumns();i++){
-        for(int j=0;j<ground.getRows();j++){
-            DrawRectangleLines(i*CELL_SIZE, j*CELL_SIZE, CELL_SIZE, CELL_SIZE, DARKGRAY);
+    // draw ground grid
+    for (int i = 0; i < BOUNDS.width(); i++) {
+        for (int j = 0; j < BOUNDS.height(); j++) {
+            DrawRectangleLines(i * CELL_SIZE, j * CELL_SIZE, CELL_SIZE, CELL_SIZE, DARKGRAY);
         }
     }
 
-    //retrieve food location and colour the cell red
-    Position food=ground.getFoodPosition();
+    // retrieve food location and colour the cell red
+    const utils::Vec2 food = ground.getFoodPosition();
     DrawRectangle(food.x * CELL_SIZE, food.y * CELL_SIZE, CELL_SIZE, CELL_SIZE, RED);
 
-    const auto& body=snake.getBody();
+    const auto& body = snake.getBody();
 
-    //draw the snake.
-    for(std::size_t i=0;i<body.size();i++){
-        DrawRectangle(body[i].x * CELL_SIZE, body[i].y * CELL_SIZE, CELL_SIZE, CELL_SIZE, i==0 ? LIME : GREEN);
+    // draw the snake.
+    for (std::size_t i = 0; i < body.size(); i++) {
+        DrawRectangle(body[i].x * CELL_SIZE, body[i].y * CELL_SIZE, CELL_SIZE, CELL_SIZE,
+            i == 0 ? LIME : GREEN);
     }
 
-
+    // NOLINTNEXTLINE(*-magic-numbers,*-vararg)
     DrawText(TextFormat("Score: %d", score), 10, 10, 20, WHITE);
 
-    if(gameOver){
+    if (gameOver) {
+        // NOLINTNEXTLINE(*-magic-numbers)
         DrawText("Game Over", 330, 280, 30, RED);
     }
 
     EndDrawing();
 }
-
 
 }

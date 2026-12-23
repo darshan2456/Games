@@ -1,80 +1,57 @@
 #include "Snake.hpp"
-#include "Position.hpp"
-#include <cstddef>
+#include "utils/vec2.hpp"
+#include <algorithm>
 #include <deque>
-
 
 namespace SnakeGame {
 
-
-Snake::Snake(){
+Snake::Snake()
+    : direction(utils::Vec2::EAST)
+{
     reset();
 }
 
-void Snake::move(bool shouldGrow){
-    Position newhead=body.front();
-
-    switch (direction) {
-        case Direction::UP:
-            newhead.y--;
-            break;
-        case Direction::DOWN:
-            newhead.y++;
-            break;
-        case Direction::LEFT:
-            newhead.x--;
-            break;
-        case Direction::RIGHT:
-            newhead.x++;
-            break;
-    }
+void Snake::move(bool shouldGrow)
+{
+    const utils::Vec2 newhead = body.front() + direction;
 
     body.push_front(newhead);
 
-    if(!shouldGrow){
+    if (!shouldGrow) {
         body.pop_back();
     }
 }
 
-void Snake::changeDirection(Direction newDirection){
+void Snake::changeDirection(const utils::Vec2& newDirection)
+{
 
-    //prevents snake from reversing direction directly
-    if ((direction == Direction::UP && newDirection == Direction::DOWN) ||
-        (direction == Direction::DOWN && newDirection == Direction::UP) ||
-        (direction == Direction::LEFT && newDirection == Direction::RIGHT) ||
-        (direction == Direction::RIGHT && newDirection == Direction::LEFT)) {
+    // prevents snake from reversing direction directly
+    if (newDirection == -direction) {
         return;
     }
 
-    direction=newDirection;
+    direction = newDirection;
 }
 
-bool Snake::checkSelfCollision() const{
-    const Position& head=body.front();
-
-    //start from index 1 because 0 index is the head itself
-    for(int i=1;i<body.size();i++){
-        if(head.x==body[i].x && head.y==body[i].y){
-            return true;
-        }
-    }
-
-    return false;
+bool Snake::checkSelfCollision() const
+{
+    // skip the first segment because it is the head itself
+    return std::find(body.begin() + 1, body.end(), body.front()) != body.end();
 }
 
-void Snake::reset(){
+void Snake::reset()
+{
     body.clear();
 
-    body.push_back({10,10});
-    body.push_back({9,10});
-    body.push_back({8,10});
+    // NOLINTBEGIN(*-magic-numbers)
+    body.push_back({ 10, 10 });
+    body.push_back({ 9, 10 });
+    body.push_back({ 8, 10 });
+    // NOLINTEND(*-magic-numbers)
 
-    direction=Direction::RIGHT;
+    direction = utils::Vec2::EAST;
 }
 
-const std::deque<Position>& Snake::getBody() const{
-    return body;
-}
-
+const std::deque<utils::Vec2>& Snake::getBody() const { return body; }
 
 }

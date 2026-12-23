@@ -1,21 +1,9 @@
 #pragma once
 
+#include <cstdint>
 
 namespace TetrisGame {
 
-struct Position{
-    int x;
-    int y;
-};
-
-enum class ShapeType{
-    I, O, T, L, J, S, Z
-};
-
-enum class Direction{
-    LEFT,
-    RIGHT,
-    DOWN
-};
+enum class ShapeType : std::uint8_t { I, O, T, L, J };
 
 }

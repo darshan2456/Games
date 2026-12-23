@@ -1,29 +1,35 @@
 #include "Tetris.hpp"
+#include "Ground.hpp"
 #include "Tetromino.hpp"
+#include "Types.hpp"
+#include "utils/vec2.hpp"
 #include <random>
 #include <raylib.h>
 
 namespace TetrisGame {
 
 Tetris::Tetris()
-    : ground(), rng(std::random_device{}()), currentPiece(generatePiece()), gameOver(false), score(0), lastFallTime(0.0)
+    : rng(std::random_device { }())
+    , currentPiece(generatePiece())
 {
 }
 
-Tetromino Tetris::generatePiece(){
-    std::uniform_int_distribution<int> dist(0,4);
+Tetromino Tetris::generatePiece()
+{
+    std::uniform_int_distribution<int> dist(0, 4);
 
-    ShapeType type = static_cast<ShapeType>(dist(rng));
+    const auto type = static_cast<ShapeType>(dist(rng));
 
     return Tetromino(type);
 }
 
-bool Tetris::tryMove(Direction direction){
+bool Tetris::tryMove(const utils::Vec2& direction)
+{
     Tetromino candidate = currentPiece;
 
     candidate.move(direction);
 
-    if(!ground.isValidPosition(candidate)){
+    if (!ground.isValidPosition(candidate)) {
         return false;
     }
 
@@ -32,32 +38,33 @@ bool Tetris::tryMove(Direction direction){
     return true;
 }
 
-
-bool Tetris::tryRotate(){
+bool Tetris::tryRotate()
+{
     Tetromino candidate = currentPiece;
 
     candidate.rotate();
 
-    if(!ground.isValidPosition(candidate)){
+    if (!ground.isValidPosition(candidate)) {
         return false;
     }
 
-    currentPiece=candidate;
+    currentPiece = candidate;
 
     return true;
 }
 
 // return true when tetromino locks into the grid otherwise false
-bool Tetris::update(){
-    double currentTime = GetTime();
+bool Tetris::update()
+{
+    const double currentTime = GetTime();
 
-    if(currentTime - lastFallTime < FALL_INTERVAL){
+    if (currentTime - lastFallTime < FALL_INTERVAL) {
         return false;
     }
 
     lastFallTime = currentTime;
 
-    if(tryMove(Direction::DOWN)){
+    if (tryMove(utils::Vec2::SOUTH)) {
         return false;
     }
 
@@ -66,43 +73,40 @@ bool Tetris::update(){
     return true;
 }
 
+// main game loop
+void Tetris::run()
+{
+    InitWindow(GRID_BOUNDS.width() * CELL_SIZE, GRID_BOUNDS.height() * CELL_SIZE, "Tetris");
 
-//main game loop
-void Tetris::run(){
-    InitWindow(
-           GRID_WIDTH * CELL_SIZE,
-           GRID_HEIGHT * CELL_SIZE,
-           "Tetris"
-       );
-
+    // NOLINTNEXTLINE(*-magic-numbers)
     SetTargetFPS(60);
 
     lastFallTime = GetTime();
 
-    while(!WindowShouldClose() && !gameOver){
-        if(IsKeyPressed(KEY_LEFT)){
-            tryMove(Direction::LEFT);
+    while (!WindowShouldClose() && !gameOver) {
+        if (IsKeyPressed(KEY_LEFT)) {
+            tryMove(utils::Vec2::WEST);
         }
-        if(IsKeyPressed(KEY_RIGHT)){
-            tryMove(Direction::RIGHT);
+        if (IsKeyPressed(KEY_RIGHT)) {
+            tryMove(utils::Vec2::EAST);
         }
-        if(IsKeyPressed(KEY_W)){
+        if (IsKeyPressed(KEY_W)) {
             tryRotate();
         }
-        if(IsKeyPressed(KEY_A)){
-            tryMove(Direction::LEFT);
+        if (IsKeyPressed(KEY_A)) {
+            tryMove(utils::Vec2::WEST);
         }
-        if(IsKeyPressed(KEY_D)){
-            tryMove(Direction::RIGHT);
+        if (IsKeyPressed(KEY_D)) {
+            tryMove(utils::Vec2::EAST);
         }
-        //update return true means tetromino locked onto the grid
-        if(update()){
-            score+=ground.clearCompletedRows()*100;
+        // update return true means tetromino locked onto the grid
+        if (update()) {
+            score += ground.clearCompletedRows() * POINTS_PER_ROW;
 
             currentPiece = generatePiece();
 
-            if(!ground.isValidPosition(currentPiece)){
-                gameOver=true;
+            if (!ground.isValidPosition(currentPiece)) {
+                gameOver = true;
                 break;
             }
         }
@@ -113,54 +117,48 @@ void Tetris::run(){
     CloseWindow();
 }
 
-void Tetris::draw(){
+void Tetris::draw()
+{
     BeginDrawing();
 
     ClearBackground(BLACK);
 
     const auto& grid = ground.getGrid();
 
+    // NOLINTNEXTLINE(*-magic-numbers,*-vararg)
     DrawText(TextFormat("Score: %d", score), 10, 10, 20, WHITE);
 
-    //main rendering loop
-    for (int row = 0; row < GRID_HEIGHT; row++) {
-            for (int col = 0; col < GRID_WIDTH; col++) {
+    // main rendering loop
+    for (int row = 0; row < GRID_BOUNDS.height(); row++) {
+        for (int col = 0; col < GRID_BOUNDS.width(); col++) {
 
-                int x = col * CELL_SIZE;
-                int y = row * CELL_SIZE;
+            const int x = col * CELL_SIZE;
+            const int y = row * CELL_SIZE;
 
-                if (grid[row][col] != 0) {
-                    DrawRectangle(
-                        x, y,
-                        CELL_SIZE, CELL_SIZE,
-                        BLUE
-                    );
-                }
-
-                DrawRectangleLines(
-                    x, y,
-                    CELL_SIZE, CELL_SIZE,
-                    DARKGRAY
-                );
+            if (grid[row][col] != 0) {
+                DrawRectangle(x, y, CELL_SIZE, CELL_SIZE, BLUE);
             }
-        }
 
-    //rendering the currently falling tetromino
+            DrawRectangleLines(x, y, CELL_SIZE, CELL_SIZE, DARKGRAY);
+        }
+    }
+
+    // rendering the currently falling tetromino
     const auto positions = currentPiece.getAbsolutePositions();
 
-    for(const Position& block:positions){
-        if(block.y < 0){
+    for (const utils::Vec2& block : positions) {
+        if (block.y < 0) {
             continue;
         }
 
-        //draw the falling blocks
+        // draw the falling blocks
         DrawRectangle(block.x * CELL_SIZE, block.y * CELL_SIZE, CELL_SIZE, CELL_SIZE, YELLOW);
-        //draw boundary around the falling blocks
-        DrawRectangleLines(block.x * CELL_SIZE, block.y * CELL_SIZE, CELL_SIZE, CELL_SIZE, DARKGRAY);
+        // draw boundary around the falling blocks
+        DrawRectangleLines(
+            block.x * CELL_SIZE, block.y * CELL_SIZE, CELL_SIZE, CELL_SIZE, DARKGRAY);
     }
 
     EndDrawing();
 }
-
 
 }

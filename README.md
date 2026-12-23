@@ -21,12 +21,34 @@
 
 ## Build Instructions
 
+You need CMake 3.25 or newer and a C++17 compiler. CMake uses raylib if it is installed, and downloads it otherwise.
+
 ### Linux
-Run the bash script `install.sh` from project root to install all dependencies and raylib library itself
-Run the bash script `run.sh` or simply `make run` to run the project effortlessly
+Install the build tools and the libraries raylib needs once (Debian and Ubuntu):
+
+```bash
+sudo apt install cmake build-essential libasound2-dev libx11-dev libxrandr-dev libxi-dev \
+    libxcursor-dev libxinerama-dev libgl1-mesa-dev libglu1-mesa-dev
+```
+
+Then build and run:
+
+```bash
+cmake -B build
+cmake --build build
+./build/game
+```
+
+### macOS
+Run `brew install cmake raylib` once, then use the same commands as Linux.
 
 ### Windows
-Run `make setup` to install the raylib library and dependencies
-Run `make run` to run the project
+With MinGW-w64 and CMake installed:
+
+```bat
+cmake -B build -G "MinGW Makefiles"
+cmake --build build
+build\game.exe
+```
 
 More games coming soon......

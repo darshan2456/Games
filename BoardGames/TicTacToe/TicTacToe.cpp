@@ -1,17 +1,38 @@
+#include "TicTacToe.hpp"
+#include "BoardGames/Player.hpp"
+#include "utils/clearScreen.hpp"
+#include "utils/safeInput.hpp"
 #include <iostream>
 #include <string>
-#include "../../utils/clearScreen.hpp"
-#include "../../utils/safeInput.hpp"
-#include "TicTacToe.hpp"
+#include <string_view>
 
 namespace TicTacToeGame {
 
+namespace {
 
-TicTacToe::TicTacToe() : player1("Player1",'X'), player2("Player2",'O'){
-    this->gameover=false;
+    // Asks until the name is valid. Lets InputAborted through.
+    std::string readPlayerName(std::string_view prompt)
+    {
+        while (true) {
+            try {
+                return safeInputString(prompt, BoardGames::Player::MAX_NAME_LENGTH);
+            } catch (const InvalidInput& e) {
+                std::cout << "\n" << e.what() << "\n";
+            }
+        }
+    }
+
 }
 
-void TicTacToe::displayInstructions() const{
+TicTacToe::TicTacToe()
+    : player1("Player1", 'X')
+    , player2("Player2", 'O')
+{
+}
+
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
+void TicTacToe::displayInstructions() const
+{
     std::cout << "\n===================================\n\n";
     std::cout << "Welcome to tic tac toe multiplayer\n\n";
 
@@ -28,81 +49,55 @@ void TicTacToe::displayInstructions() const{
     std::cout << "Rules are the same as normal. Enjoy the game!!!\n\n";
 }
 
-bool TicTacToe::getPlayerNames(){
-    std::string name1;
-    std::string name2;
+bool TicTacToe::getPlayerNames()
+{
+    try {
+        while (true) {
+            const std::string name1
+                = readPlayerName("Enter name of first player (20 chars max, enter 'X' to exit):- ");
+            const std::string name2 = readPlayerName(
+                "Enter name of second player (20 chars max, enter 'X' to exit):- ");
 
-    while(1){
-
-        //infinite loop to take first player name
-        while(1){
-            int status=safeInputString(name1, "Enter name of first player (20 chars max, enter 'X' to exit):- ", 20);
-
-            if(status==0){
+            if (name1 == name2) {
+                std::cout << "Both player names cannot be same. Try again.\n\n";
                 continue;
             }
 
-            if(status==INPUT_EOF_SIGNAL || status==INPUT_EXIT_SIGNAL){
-                std::cout<<"\nExiting tic tac toe multiplayer....\n\n";
-                return false;
-            }
+            player1 = BoardGames::Player(name1, 'X');
+            player2 = BoardGames::Player(name2, 'O');
 
-            break;
+            return true;
         }
-
-        //infinite loop to take second player name
-        while(1){
-            int status=safeInputString(name2, "Enter name of second player (20 chars max, enter 'X' to exit):- ", 20);
-
-            if(status==0){
-                continue;
-            }
-
-            if(status==INPUT_EOF_SIGNAL || status==INPUT_EXIT_SIGNAL){
-                std::cout<<"\nExiting tic tac toe multiplayer....\n\n";
-                return false;
-            }
-
-            break;
-        }
-
-
-        if(name1==name2){
-            std::cout<<"Both player names cannot be same. Try again.\n\n";
-            continue;
-        }
-
-        player1 = Player(name1, 'X');
-        player2 = Player(name2, 'O');
-
-        return true;
+    } catch (const InputAborted&) {
+        std::cout << "\nExiting tic tac toe multiplayer....\n\n";
+        return false;
     }
 }
 
+bool TicTacToe::playTurn(const BoardGames::Player& curr_player)
+{
+    while (true) {
+        int choice = 0;
 
-bool TicTacToe::playTurn(const Player &curr_player){
-    while(1){
-        int choice;
+        std::cout << curr_player.getName() << "'s turn:- ";
 
-        std::cout<<curr_player.getName() << "'s turn:- ";
-
-        int status=safeInputInt(choice, "\nEnter here:- ", 1, 9);
-
-        if(status==INPUT_EXIT_SIGNAL || status==INPUT_EOF_SIGNAL){
-            std::cout<<"\nExiting tic tac toe multiplayer....\n\n";
+        try {
+            // NOLINTNEXTLINE(*-magic-numbers)
+            choice = safeInputInt("\nEnter here:- ", 1, 9);
+        } catch (const InvalidInput& e) {
+            std::cout << "\n" << e.what() << "\n\n";
+            std::cout << "Invalid input. Try again\n";
+            continue;
+        } catch (const InputAborted&) {
+            std::cout << "\nExiting tic tac toe multiplayer....\n\n";
             return false;
         }
 
-        if(status==0){
-            std::cout<<"Invalid input. Try again\n";
-            continue;
-        }
+        // convert choice into rows and columns
+        const int row = (choice - 1) / 3;
+        const int col = (choice - 1) % 3;
 
-        //convert choice into rows and columns
-        int row=(choice-1)/3;
-        int col=(choice-1)%3;
-
-        if(!board.makeMove(row, col, curr_player.getSymbol())){
+        if (!board.makeMove({ col, row }, curr_player.getSymbol())) {
             std::cout << "Position already filled. Try again.\n\n";
             continue;
         }
@@ -114,76 +109,74 @@ bool TicTacToe::playTurn(const Player &curr_player){
     }
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
+void TicTacToe::playComputer() { std::cout << "\nComing soon.....\n\n"; }
 
-void TicTacToe::playComputer(){
-    std::cout<<"\nComing soon.....\n\n";
-}
-
-void TicTacToe::playMultiplayer(){
-    while(1){
+void TicTacToe::playMultiplayer()
+{
+    while (true) {
         board.reset();
-        gameover=false;
+        gameover = false;
 
         displayInstructions();
 
-        if(!getPlayerNames()){
+        if (!getPlayerNames()) {
             return;
         }
 
         clearScreen();
         board.display();
 
-        //true=player1's turn
-        //false=player2's turn
-        bool player1Turn=true;
+        // true=player1's turn
+        // false=player2's turn
+        bool player1Turn = true;
 
-        //game loop
-        while(!gameover && !board.isFull()){
-            const Player& currentPlayer = player1Turn ? player1 : player2;
+        // game loop
+        while (!gameover && !board.isFull()) {
+            const BoardGames::Player& currentPlayer = player1Turn ? player1 : player2;
 
-            if(!playTurn(currentPlayer)){
+            if (!playTurn(currentPlayer)) {
                 return;
             }
 
-            //check whether current player won
-            if(board.checkWinner(currentPlayer.getSymbol())){
-                std::cout<<"\n"<<currentPlayer.getName()<<" won!!!\n";
-                gameover=true;
+            // check whether current player won
+            if (board.checkWinner(currentPlayer.getSymbol())) {
+                std::cout << "\n" << currentPlayer.getName() << " won!!!\n";
+                gameover = true;
                 break;
             }
 
-            //toggle variable to pass turns between each player
-            player1Turn=!player1Turn;
+            // toggle variable to pass turns between each player
+            player1Turn = !player1Turn;
         }
 
-        if(!gameover){
-            std::cout<<"\nGame Draw\n";
+        if (!gameover) {
+            std::cout << "\nGame Draw\n";
         }
 
-        std::cout<<"----------------------------------";
+        std::cout << "----------------------------------";
     }
 }
 
-//main TicTacToe launcher
-void TicTacToe::startGame(){
-    while(1){
-        int mode;
+// main TicTacToe launcher
+void TicTacToe::startGame()
+{
+    while (true) {
+        int mode = 0;
 
-        int status=safeInputInt(mode, "\nEnter 1 for computer and 2 for multiplayer:- ", 1, 2);
-
-        if(status==0){
+        try {
+            mode = safeInputInt("\nEnter 1 for computer and 2 for multiplayer:- ", 1, 2);
+        } catch (const InvalidInput& e) {
+            std::cout << "\n" << e.what() << "\n\n";
             continue;
-        }
-
-        if(status==INPUT_EXIT_SIGNAL || status==INPUT_EOF_SIGNAL){
-            std::cout<<"\nExiting tic tac toe.....\n\n";
+        } catch (const InputAborted&) {
+            std::cout << "\nExiting tic tac toe.....\n\n";
             return;
         }
 
-        if(mode==1){
+        if (mode == 1) {
             playComputer();
-        }
-        else if(mode==2){
+        } else if (mode == 2) {
             playMultiplayer();
         }
     }

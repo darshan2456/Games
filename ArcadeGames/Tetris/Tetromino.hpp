@@ -2,6 +2,7 @@
 #pragma once
 
 #include "Types.hpp"
+#include "utils/vec2.hpp"
 
 #include <array>
 
@@ -9,20 +10,23 @@ namespace TetrisGame {
 
 class Tetromino {
 private:
-    std::array<Position, 4> blocks;
-    Position origin;
+    // The middle of the grid.
+    static constexpr int SPAWN_COLUMN = 7;
+
+    std::array<utils::Vec2, 4> blocks { };
+    utils::Vec2 origin;
     ShapeType type;
 
 public:
-    Tetromino(ShapeType type);
+    explicit Tetromino(ShapeType type);
 
-    void move(Direction direction);
+    void move(const utils::Vec2& direction);
 
-    std::array<Position, 4> getAbsolutePositions() const;
+    [[nodiscard]] std::array<utils::Vec2, 4> getAbsolutePositions() const;
 
     void rotate();
 
-    ShapeType getType() const;
+    [[nodiscard]] ShapeType getType() const;
 };
 
 }
