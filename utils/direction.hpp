@@ -2,6 +2,8 @@
 
 #include "position.hpp"
 
+#include <cstdint>
+
 namespace utils {
 
 class Direction {
@@ -50,7 +52,7 @@ public:
     constexpr bool operator==(const Direction& other) const { return type == other.type; }
 
 private:
-    enum class Type { UP, DOWN, LEFT, RIGHT };
+    enum class Type : std::uint8_t { UP, DOWN, LEFT, RIGHT };
 
     Type type;
 
