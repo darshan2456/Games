@@ -1,6 +1,6 @@
 #include "Tetris.hpp"
 #include "../../utils/direction.hpp"
-#include "../../utils/position.hpp"
+#include "../../utils/vec2.hpp"
 #include "Ground.hpp"
 #include "Tetromino.hpp"
 #include "Types.hpp"
@@ -77,7 +77,7 @@ bool Tetris::update()
 // main game loop
 void Tetris::run()
 {
-    InitWindow(GRID_WIDTH * CELL_SIZE, GRID_HEIGHT * CELL_SIZE, "Tetris");
+    InitWindow(GRID_BOUNDS.width() * CELL_SIZE, GRID_BOUNDS.height() * CELL_SIZE, "Tetris");
 
     // NOLINTNEXTLINE(*-magic-numbers)
     SetTargetFPS(60);
@@ -130,8 +130,8 @@ void Tetris::draw()
     DrawText(TextFormat("Score: %d", score), 10, 10, 20, WHITE);
 
     // main rendering loop
-    for (int row = 0; row < GRID_HEIGHT; row++) {
-        for (int col = 0; col < GRID_WIDTH; col++) {
+    for (int row = 0; row < GRID_BOUNDS.height(); row++) {
+        for (int col = 0; col < GRID_BOUNDS.width(); col++) {
 
             const int x = col * CELL_SIZE;
             const int y = row * CELL_SIZE;
@@ -147,7 +147,7 @@ void Tetris::draw()
     // rendering the currently falling tetromino
     const auto positions = currentPiece.getAbsolutePositions();
 
-    for (const utils::Position& block : positions) {
+    for (const utils::Vec2& block : positions) {
         if (block.y < 0) {
             continue;
         }

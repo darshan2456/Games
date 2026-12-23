@@ -1,5 +1,6 @@
 #include <iostream>
 
+#include "../../utils/vec2.hpp"
 #include "Board.hpp"
 
 namespace TicTacToeGame {
@@ -28,17 +29,17 @@ void Board::display() const
 
 // return false if invalid position or position already occupied, otherwise places the symbol and
 // return true;
-bool Board::makeMove(int row, int col, char symbol)
+bool Board::makeMove(const utils::Vec2& cell, char symbol)
 {
-    if (row < 0 || row > 2 || col < 0 || col > 2) { // invalid position
+    if (!BOUNDS.contains(cell)) { // invalid position
         return false;
     }
 
-    if (grid[row][col] == 'X' || grid[row][col] == 'O') { // position already occupied
+    if (grid[cell.y][cell.x] == 'X' || grid[cell.y][cell.x] == 'O') { // position already occupied
         return false;
     }
 
-    grid[row][col] = symbol;
+    grid[cell.y][cell.x] = symbol;
 
     return true;
 }

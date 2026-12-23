@@ -1,6 +1,7 @@
 
 #include "Ground.hpp"
-#include "../../utils/position.hpp"
+#include "../../utils/rect.hpp"
+#include "../../utils/vec2.hpp"
 
 #include <algorithm>
 #include <cstddef>
@@ -11,27 +12,26 @@
 
 namespace SnakeGame {
 
-Ground::Ground(int columns, int rows)
-    : columns(columns)
-    , rows(rows)
+Ground::Ground(const utils::Rect& bounds)
+    : bounds(bounds)
     , food { 0, 0 }
     , rng(std::random_device { }())
 {
 
-    if (columns <= 0 || rows <= 0) {
+    if (bounds.width() <= 0 || bounds.height() <= 0) {
         throw std::invalid_argument("Ground dimensions must be positive");
     }
 }
 
-bool Ground::spawnFood(const std::deque<utils::Position>& snakeBody)
+bool Ground::spawnFood(const std::deque<utils::Vec2>& snakeBody)
 {
-    std::vector<utils::Position> availableCells;
+    std::vector<utils::Vec2> availableCells;
 
     // Find every cell that isn't occupied by the snake.
-    for (int y = 0; y < rows; y++) {
-        for (int x = 0; x < columns; x++) {
+    for (int y = 0; y < bounds.height(); y++) {
+        for (int x = 0; x < bounds.width(); x++) {
 
-            const utils::Position candidate { x, y };
+            const utils::Vec2 candidate = bounds.topLeft() + utils::Vec2 { x, y };
 
             const bool occupied
                 = std::find(snakeBody.begin(), snakeBody.end(), candidate) != snakeBody.end();
@@ -55,15 +55,8 @@ bool Ground::spawnFood(const std::deque<utils::Position>& snakeBody)
     return true;
 }
 
-bool Ground::isInside(utils::Position position) const
-{
-    return position.x >= 0 && position.x < columns && position.y >= 0 && position.y < rows;
-}
+utils::Vec2 Ground::getFoodPosition() const { return food; }
 
-utils::Position Ground::getFoodPosition() const { return food; }
-
-int Ground::getColumns() const { return columns; }
-
-int Ground::getRows() const { return rows; }
+const utils::Rect& Ground::getBounds() const { return bounds; }
 
 }

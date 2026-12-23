@@ -97,7 +97,7 @@ bool TicTacToe::playTurn(const BoardGames::Player& curr_player)
         const int row = (choice - 1) / 3;
         const int col = (choice - 1) % 3;
 
-        if (!board.makeMove(row, col, curr_player.getSymbol())) {
+        if (!board.makeMove({ col, row }, curr_player.getSymbol())) {
             std::cout << "Position already filled. Try again.\n\n";
             continue;
         }

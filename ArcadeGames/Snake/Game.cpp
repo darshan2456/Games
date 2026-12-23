@@ -1,19 +1,19 @@
 #include "Game.hpp"
-#include "../../utils/position.hpp"
+#include "../../utils/vec2.hpp"
 #include "raylib.h"
 #include <cstddef>
 
 namespace SnakeGame {
 
 Game::Game()
-    : ground(COLUMNS, ROWS)
+    : ground(BOUNDS)
 {
     ground.spawnFood(snake.getBody());
 }
 
 void Game::run()
 {
-    InitWindow(COLUMNS * CELL_SIZE, ROWS * CELL_SIZE, "Snake");
+    InitWindow(BOUNDS.width() * CELL_SIZE, BOUNDS.height() * CELL_SIZE, "Snake");
 
     // NOLINTNEXTLINE(*-magic-numbers)
     SetTargetFPS(60);
@@ -58,10 +58,10 @@ void Game::update()
 
     lastMoveTime = currentTime;
 
-    const utils::Position& head = snake.getBody().front();
+    const utils::Vec2& head = snake.getBody().front();
 
     // check whether snake hit a wall
-    if (!ground.isInside(head)) {
+    if (!ground.getBounds().contains(head)) {
         gameOver = true;
         return;
     }
@@ -97,14 +97,14 @@ void Game::draw()
     ClearBackground(BLACK);
 
     // draw ground grid
-    for (int i = 0; i < ground.getColumns(); i++) {
-        for (int j = 0; j < ground.getRows(); j++) {
+    for (int i = 0; i < BOUNDS.width(); i++) {
+        for (int j = 0; j < BOUNDS.height(); j++) {
             DrawRectangleLines(i * CELL_SIZE, j * CELL_SIZE, CELL_SIZE, CELL_SIZE, DARKGRAY);
         }
     }
 
     // retrieve food location and colour the cell red
-    const utils::Position food = ground.getFoodPosition();
+    const utils::Vec2 food = ground.getFoodPosition();
     DrawRectangle(food.x * CELL_SIZE, food.y * CELL_SIZE, CELL_SIZE, CELL_SIZE, RED);
 
     const auto& body = snake.getBody();

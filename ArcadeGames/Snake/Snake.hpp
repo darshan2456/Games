@@ -1,14 +1,14 @@
 #pragma once
 
 #include "../../utils/direction.hpp"
-#include "../../utils/position.hpp"
+#include "../../utils/vec2.hpp"
 #include <deque>
 
 namespace SnakeGame {
 
 class Snake {
 private:
-    std::deque<utils::Position> body;
+    std::deque<utils::Vec2> body;
     utils::Direction direction;
 
 public:
@@ -19,7 +19,7 @@ public:
     [[nodiscard]] bool checkSelfCollision() const;
     void reset();
 
-    [[nodiscard]] const std::deque<utils::Position>& getBody() const;
+    [[nodiscard]] const std::deque<utils::Vec2>& getBody() const;
 };
 
 }

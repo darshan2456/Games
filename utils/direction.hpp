@@ -1,6 +1,6 @@
 #pragma once
 
-#include "position.hpp"
+#include "vec2.hpp"
 
 #include <cstdint>
 
@@ -32,7 +32,7 @@ public:
     }
 
     /// One step in this direction, e.g. LEFT is { -1, 0 }.
-    explicit constexpr operator Position() const
+    explicit constexpr operator Vec2() const
     {
         switch (type) {
         case Type::UP:

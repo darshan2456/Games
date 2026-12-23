@@ -1,6 +1,7 @@
 #pragma once
 
-#include "../../utils/position.hpp"
+#include "../../utils/rect.hpp"
+#include "../../utils/vec2.hpp"
 
 #include <deque>
 #include <random>
@@ -9,22 +10,18 @@ namespace SnakeGame {
 
 class Ground {
 private:
-    int columns;
-    int rows;
+    utils::Rect bounds;
 
-    utils::Position food;
+    utils::Vec2 food;
     std::mt19937 rng;
 
 public:
-    Ground(int columns, int rows);
-    bool spawnFood(const std::deque<utils::Position>& snakeBody);
+    explicit Ground(const utils::Rect& bounds);
+    bool spawnFood(const std::deque<utils::Vec2>& snakeBody);
 
-    [[nodiscard]] utils::Position getFoodPosition() const;
+    [[nodiscard]] utils::Vec2 getFoodPosition() const;
 
-    [[nodiscard]] int getColumns() const;
-    [[nodiscard]] int getRows() const;
-
-    [[nodiscard]] bool isInside(utils::Position position) const;
+    [[nodiscard]] const utils::Rect& getBounds() const;
 };
 
 }

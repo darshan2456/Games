@@ -1,6 +1,6 @@
 #include "Snake.hpp"
 #include "../../utils/direction.hpp"
-#include "../../utils/position.hpp"
+#include "../../utils/vec2.hpp"
 #include <algorithm>
 #include <deque>
 
@@ -14,7 +14,7 @@ Snake::Snake()
 
 void Snake::move(bool shouldGrow)
 {
-    const utils::Position newhead = body.front() + utils::Position(direction);
+    const utils::Vec2 newhead = body.front() + utils::Vec2(direction);
 
     body.push_front(newhead);
 
@@ -53,6 +53,6 @@ void Snake::reset()
     direction = utils::Direction::RIGHT;
 }
 
-const std::deque<utils::Position>& Snake::getBody() const { return body; }
+const std::deque<utils::Vec2>& Snake::getBody() const { return body; }
 
 }
