@@ -18,23 +18,22 @@ int main()
 
         int game_choice;
 
-        int game_status = safeInputInt(game_choice,
-            "Welcome to Games by Darshan Mukul Parekh\n"
-            "(At any point, press '-1' to exit that particular stage)\n\n"
-            "Press '1' to play Tic Tac Toe\n"
-            "Press '2' to play Connect Four\n"
-            "Press 3 to play Snake\n"
-            "Press 4 to play Tetris\n"
-            "Press '-1' to exit\n"
-            "Enter here:- ",
-            1, 4);
-
-        if (game_status == INPUT_EXIT_SIGNAL || game_status == INPUT_EOF_SIGNAL) {
-            return 0;
-        }
-
-        if (game_status == 0) {
+        try {
+            game_choice
+                = safeInputInt("Welcome to Games by Darshan Mukul Parekh\n"
+                               "(At any point, press '-1' to exit that particular stage)\n\n"
+                               "Press '1' to play Tic Tac Toe\n"
+                               "Press '2' to play Connect Four\n"
+                               "Press 3 to play Snake\n"
+                               "Press 4 to play Tetris\n"
+                               "Press '-1' to exit\n"
+                               "Enter here:- ",
+                    1, 4);
+        } catch (const InvalidInput& e) {
+            std::cout << "\n" << e.what() << "\n\n";
             continue;
+        } catch (const InputAborted&) {
+            return 0;
         }
 
         switch (game_choice) {

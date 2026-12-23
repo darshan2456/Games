@@ -5,7 +5,7 @@
 #include <string>
 #include <string_view>
 
-int safeInputInt(int& input, std::string_view prompt, int min, int max)
+int safeInputInt(std::string_view prompt, int min, int max)
 {
 
     std::cout << prompt;
@@ -13,7 +13,7 @@ int safeInputInt(int& input, std::string_view prompt, int min, int max)
     std::string line;
 
     if (!std::getline(std::cin, line)) {
-        return INPUT_EOF_SIGNAL;
+        throw InputEof();
     }
 
     std::istringstream stream(line);
@@ -22,26 +22,22 @@ int safeInputInt(int& input, std::string_view prompt, int min, int max)
     char extra_char;
 
     if (!(stream >> val) || (stream >> extra_char)) {
-        std::cout << "\nOnly numbers are allowed.\n\n";
-        return 0;
+        throw InvalidInput("Only numbers are allowed.");
     }
 
     if (val == -1) {
-        return INPUT_EXIT_SIGNAL;
+        throw InputExit();
     }
 
     if (val < min || val > max) {
-        std::cout << "\nValue must be between " << min << " and " << max << ".\n\n";
-
-        return 0;
+        throw InvalidInput(
+            "Value must be between " + std::to_string(min) + " and " + std::to_string(max) + ".");
     }
 
-    input = val;
-
-    return 1;
+    return val;
 }
 
-int safeInputString(std::string& input, std::string_view prompt, std::size_t max_length)
+std::string safeInputString(std::string_view prompt, std::size_t max_length)
 {
 
     std::cout << prompt;
@@ -49,24 +45,20 @@ int safeInputString(std::string& input, std::string_view prompt, std::size_t max
     std::string line;
 
     if (!std::getline(std::cin, line)) {
-        return INPUT_EOF_SIGNAL;
+        throw InputEof();
     }
 
     if (line.empty()) {
-        std::cout << "\nInput cannot be empty.\n";
-        return 0;
+        throw InvalidInput("Input cannot be empty.");
     }
 
     if (line.length() > max_length) {
-        std::cout << "\nInput exceeds maximum length.\n";
-        return 0;
+        throw InvalidInput("Input exceeds maximum length.");
     }
 
     if (line == "X") {
-        return INPUT_EXIT_SIGNAL;
+        throw InputExit();
     }
 
-    input = line;
-
-    return 1;
+    return line;
 }

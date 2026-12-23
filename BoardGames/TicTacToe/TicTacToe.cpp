@@ -3,8 +3,25 @@
 #include "../../utils/safeInput.hpp"
 #include <iostream>
 #include <string>
+#include <string_view>
 
 namespace TicTacToeGame {
+
+namespace {
+
+    // Asks until the name is valid. Lets InputAborted through.
+    std::string readPlayerName(std::string_view prompt)
+    {
+        while (true) {
+            try {
+                return safeInputString(prompt, 20);
+            } catch (const InvalidInput& e) {
+                std::cout << "\n" << e.what() << "\n";
+            }
+        }
+    }
+
+}
 
 TicTacToe::TicTacToe()
     : player1("Player1", 'X')
@@ -33,54 +50,26 @@ void TicTacToe::displayInstructions() const
 
 bool TicTacToe::getPlayerNames()
 {
-    std::string name1;
-    std::string name2;
-
-    while (1) {
-
-        // infinite loop to take first player name
+    try {
         while (1) {
-            int status = safeInputString(
-                name1, "Enter name of first player (20 chars max, enter 'X' to exit):- ", 20);
+            std::string name1
+                = readPlayerName("Enter name of first player (20 chars max, enter 'X' to exit):- ");
+            std::string name2 = readPlayerName(
+                "Enter name of second player (20 chars max, enter 'X' to exit):- ");
 
-            if (status == 0) {
+            if (name1 == name2) {
+                std::cout << "Both player names cannot be same. Try again.\n\n";
                 continue;
             }
 
-            if (status == INPUT_EOF_SIGNAL || status == INPUT_EXIT_SIGNAL) {
-                std::cout << "\nExiting tic tac toe multiplayer....\n\n";
-                return false;
-            }
+            player1 = Player(name1, 'X');
+            player2 = Player(name2, 'O');
 
-            break;
+            return true;
         }
-
-        // infinite loop to take second player name
-        while (1) {
-            int status = safeInputString(
-                name2, "Enter name of second player (20 chars max, enter 'X' to exit):- ", 20);
-
-            if (status == 0) {
-                continue;
-            }
-
-            if (status == INPUT_EOF_SIGNAL || status == INPUT_EXIT_SIGNAL) {
-                std::cout << "\nExiting tic tac toe multiplayer....\n\n";
-                return false;
-            }
-
-            break;
-        }
-
-        if (name1 == name2) {
-            std::cout << "Both player names cannot be same. Try again.\n\n";
-            continue;
-        }
-
-        player1 = Player(name1, 'X');
-        player2 = Player(name2, 'O');
-
-        return true;
+    } catch (const InputAborted&) {
+        std::cout << "\nExiting tic tac toe multiplayer....\n\n";
+        return false;
     }
 }
 
@@ -91,16 +80,15 @@ bool TicTacToe::playTurn(const Player& curr_player)
 
         std::cout << curr_player.getName() << "'s turn:- ";
 
-        int status = safeInputInt(choice, "\nEnter here:- ", 1, 9);
-
-        if (status == INPUT_EXIT_SIGNAL || status == INPUT_EOF_SIGNAL) {
-            std::cout << "\nExiting tic tac toe multiplayer....\n\n";
-            return false;
-        }
-
-        if (status == 0) {
+        try {
+            choice = safeInputInt("\nEnter here:- ", 1, 9);
+        } catch (const InvalidInput& e) {
+            std::cout << "\n" << e.what() << "\n\n";
             std::cout << "Invalid input. Try again\n";
             continue;
+        } catch (const InputAborted&) {
+            std::cout << "\nExiting tic tac toe multiplayer....\n\n";
+            return false;
         }
 
         // convert choice into rows and columns
@@ -173,13 +161,12 @@ void TicTacToe::startGame()
     while (1) {
         int mode;
 
-        int status = safeInputInt(mode, "\nEnter 1 for computer and 2 for multiplayer:- ", 1, 2);
-
-        if (status == 0) {
+        try {
+            mode = safeInputInt("\nEnter 1 for computer and 2 for multiplayer:- ", 1, 2);
+        } catch (const InvalidInput& e) {
+            std::cout << "\n" << e.what() << "\n\n";
             continue;
-        }
-
-        if (status == INPUT_EXIT_SIGNAL || status == INPUT_EOF_SIGNAL) {
+        } catch (const InputAborted&) {
             std::cout << "\nExiting tic tac toe.....\n\n";
             return;
         }
