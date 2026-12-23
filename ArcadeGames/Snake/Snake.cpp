@@ -1,30 +1,20 @@
 #include "Snake.hpp"
+#include "../../utils/direction.hpp"
 #include "../../utils/position.hpp"
 #include <algorithm>
 #include <deque>
 
 namespace SnakeGame {
 
-Snake::Snake() { reset(); }
+Snake::Snake()
+    : direction(utils::Direction::RIGHT)
+{
+    reset();
+}
 
 void Snake::move(bool shouldGrow)
 {
-    utils::Position newhead = body.front();
-
-    switch (direction) {
-    case Direction::UP:
-        newhead.y--;
-        break;
-    case Direction::DOWN:
-        newhead.y++;
-        break;
-    case Direction::LEFT:
-        newhead.x--;
-        break;
-    case Direction::RIGHT:
-        newhead.x++;
-        break;
-    }
+    utils::Position newhead = body.front() + direction;
 
     body.push_front(newhead);
 
@@ -33,14 +23,11 @@ void Snake::move(bool shouldGrow)
     }
 }
 
-void Snake::changeDirection(Direction newDirection)
+void Snake::changeDirection(utils::Direction newDirection)
 {
 
     // prevents snake from reversing direction directly
-    if ((direction == Direction::UP && newDirection == Direction::DOWN)
-        || (direction == Direction::DOWN && newDirection == Direction::UP)
-        || (direction == Direction::LEFT && newDirection == Direction::RIGHT)
-        || (direction == Direction::RIGHT && newDirection == Direction::LEFT)) {
+    if (newDirection == -direction) {
         return;
     }
 
@@ -61,7 +48,7 @@ void Snake::reset()
     body.push_back({ 9, 10 });
     body.push_back({ 8, 10 });
 
-    direction = Direction::RIGHT;
+    direction = utils::Direction::RIGHT;
 }
 
 const std::deque<utils::Position>& Snake::getBody() const { return body; }

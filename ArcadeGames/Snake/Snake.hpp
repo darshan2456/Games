@@ -1,22 +1,21 @@
 #pragma once
 
+#include "../../utils/direction.hpp"
 #include "../../utils/position.hpp"
 #include <deque>
 
 namespace SnakeGame {
 
-enum class Direction { UP, DOWN, LEFT, RIGHT };
-
 class Snake {
 private:
     std::deque<utils::Position> body;
-    Direction direction;
+    utils::Direction direction;
 
 public:
     Snake();
 
     void move(bool shouldGrow = false);
-    void changeDirection(Direction newDirection);
+    void changeDirection(utils::Direction newDirection);
     bool checkSelfCollision() const;
     void reset();
 

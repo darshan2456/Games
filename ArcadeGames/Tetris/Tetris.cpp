@@ -24,7 +24,7 @@ Tetromino Tetris::generatePiece()
     return Tetromino(type);
 }
 
-bool Tetris::tryMove(Direction direction)
+bool Tetris::tryMove(utils::Direction direction)
 {
     Tetromino candidate = currentPiece;
 
@@ -65,7 +65,7 @@ bool Tetris::update()
 
     lastFallTime = currentTime;
 
-    if (tryMove(Direction::DOWN)) {
+    if (tryMove(utils::Direction::DOWN)) {
         return false;
     }
 
@@ -85,19 +85,19 @@ void Tetris::run()
 
     while (!WindowShouldClose() && !gameOver) {
         if (IsKeyPressed(KEY_LEFT)) {
-            tryMove(Direction::LEFT);
+            tryMove(utils::Direction::LEFT);
         }
         if (IsKeyPressed(KEY_RIGHT)) {
-            tryMove(Direction::RIGHT);
+            tryMove(utils::Direction::RIGHT);
         }
         if (IsKeyPressed(KEY_W)) {
             tryRotate();
         }
         if (IsKeyPressed(KEY_A)) {
-            tryMove(Direction::LEFT);
+            tryMove(utils::Direction::LEFT);
         }
         if (IsKeyPressed(KEY_D)) {
-            tryMove(Direction::RIGHT);
+            tryMove(utils::Direction::RIGHT);
         }
         // update return true means tetromino locked onto the grid
         if (update()) {
