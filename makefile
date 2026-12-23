@@ -14,6 +14,8 @@ SRCS = $(wildcard *.cpp utils/*.cpp \
 all:
 ifeq ($(OS),Windows_NT)
 	g++ -std=c++17 $(SRCS) -o game.exe -I$(RAYLIB)/include $(RAYLIB)/lib/libraylib.a -lopengl32 -lgdi32 -lwinmm
+else ifeq ($(shell uname -s),Darwin)
+	g++ -std=c++17 $(SRCS) -o game $(shell pkg-config --cflags --libs raylib)
 else
 	g++ -std=c++17 $(SRCS) -o game -I/usr/local/include -L/usr/local/lib \
 	    -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
@@ -24,6 +26,8 @@ ifeq ($(OS),Windows_NT)
 	curl.exe -fL https://github.com/raysan5/raylib/releases/download/5.5/$(RAYLIB).zip -o $(RAYLIB).zip
 	tar.exe -xf $(RAYLIB).zip
 	del /Q $(RAYLIB).zip
+else ifeq ($(shell uname -s),Darwin)
+	brew install raylib pkgconf
 else
 	@echo "Running install.sh to install Linux dependencies..."
 	bash install.sh
