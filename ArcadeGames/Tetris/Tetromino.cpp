@@ -48,12 +48,12 @@ void Tetromino::move(Direction direction)
     }
 }
 
-std::array<Position, 4> Tetromino::getAbsolutePositions() const
+std::array<utils::Position, 4> Tetromino::getAbsolutePositions() const
 {
-    std::array<Position, 4> positions;
+    std::array<utils::Position, 4> positions;
 
     for (int i = 0; i < 4; ++i) {
-        positions[i] = { origin.x + blocks[i].x, origin.y + blocks[i].y };
+        positions[i] = origin + blocks[i];
     }
 
     return positions;

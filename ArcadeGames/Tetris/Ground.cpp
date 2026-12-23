@@ -1,5 +1,5 @@
 #include "Ground.hpp"
-#include "Types.hpp"
+#include "../../utils/position.hpp"
 #include <array>
 #include <iostream>
 
@@ -11,7 +11,7 @@ bool Ground::isValidPosition(const Tetromino& piece) const
 {
     auto positions = piece.getAbsolutePositions();
 
-    for (const Position& block : positions) {
+    for (const utils::Position& block : positions) {
         if (block.x < 0 || block.x >= GRID_WIDTH) {
             return false;
         }
@@ -36,7 +36,7 @@ void Ground::lockPiece(const Tetromino& piece)
 {
     auto positions = piece.getAbsolutePositions();
 
-    for (const Position& block : positions) {
+    for (const utils::Position& block : positions) {
         if (block.y >= 0 && block.y < GRID_HEIGHT && block.x >= 0 && block.x < GRID_WIDTH) {
             grid[block.y][block.x] = 1;
         }

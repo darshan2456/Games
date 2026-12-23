@@ -1,6 +1,7 @@
 
 #pragma once
 
+#include "../../utils/position.hpp"
 #include "Types.hpp"
 
 #include <array>
@@ -9,8 +10,8 @@ namespace TetrisGame {
 
 class Tetromino {
 private:
-    std::array<Position, 4> blocks;
-    Position origin;
+    std::array<utils::Position, 4> blocks;
+    utils::Position origin;
     ShapeType type;
 
 public:
@@ -18,7 +19,7 @@ public:
 
     void move(Direction direction);
 
-    std::array<Position, 4> getAbsolutePositions() const;
+    std::array<utils::Position, 4> getAbsolutePositions() const;
 
     void rotate();
 

@@ -1,7 +1,7 @@
 #pragma once
 
+#include "../../utils/position.hpp"
 #include "Ground.hpp"
-#include "Position.hpp"
 #include "Snake.hpp"
 
 namespace SnakeGame {

@@ -60,7 +60,7 @@ void Game::update()
 
     lastMoveTime = currentTime;
 
-    const Position& head = snake.getBody().front();
+    const utils::Position& head = snake.getBody().front();
 
     // check whether snake hit a wall
     if (!ground.isInside(head)) {
@@ -69,7 +69,7 @@ void Game::update()
     }
 
     // check if snake ate the food
-    if (head.x == ground.getFoodPosition().x && head.y == ground.getFoodPosition().y) {
+    if (head == ground.getFoodPosition()) {
         score += 10;
 
         // we pass true to the shouldGrow argument so snake size grows.
@@ -106,7 +106,7 @@ void Game::draw()
     }
 
     // retrieve food location and colour the cell red
-    Position food = ground.getFoodPosition();
+    utils::Position food = ground.getFoodPosition();
     DrawRectangle(food.x * CELL_SIZE, food.y * CELL_SIZE, CELL_SIZE, CELL_SIZE, RED);
 
     const auto& body = snake.getBody();

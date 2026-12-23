@@ -145,7 +145,7 @@ void Tetris::draw()
     // rendering the currently falling tetromino
     const auto positions = currentPiece.getAbsolutePositions();
 
-    for (const Position& block : positions) {
+    for (const utils::Position& block : positions) {
         if (block.y < 0) {
             continue;
         }

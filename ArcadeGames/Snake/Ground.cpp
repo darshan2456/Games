@@ -19,20 +19,18 @@ Ground::Ground(int columns, int rows)
     }
 }
 
-bool Ground::spawnFood(const std::deque<Position>& snakeBody)
+bool Ground::spawnFood(const std::deque<utils::Position>& snakeBody)
 {
-    std::vector<Position> availableCells;
+    std::vector<utils::Position> availableCells;
 
     // Find every cell that isn't occupied by the snake.
     for (int y = 0; y < rows; y++) {
         for (int x = 0; x < columns; x++) {
 
-            Position candidate { x, y };
+            utils::Position candidate { x, y };
 
-            bool occupied = std::any_of(
-                snakeBody.begin(), snakeBody.end(), [&candidate](const Position& segment) {
-                    return segment.x == candidate.x && segment.y == candidate.y;
-                });
+            bool occupied = std::any_of(snakeBody.begin(), snakeBody.end(),
+                [&candidate](const utils::Position& segment) { return segment == candidate; });
 
             if (!occupied) {
                 availableCells.push_back(candidate);
@@ -53,12 +51,12 @@ bool Ground::spawnFood(const std::deque<Position>& snakeBody)
     return true;
 }
 
-bool Ground::isInside(Position position) const
+bool Ground::isInside(utils::Position position) const
 {
     return position.x >= 0 && position.x < columns && position.y >= 0 && position.y < rows;
 }
 
-Position Ground::getFoodPosition() const { return food; }
+utils::Position Ground::getFoodPosition() const { return food; }
 
 int Ground::getColumns() const { return columns; }
 

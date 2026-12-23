@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Position.hpp"
+#include "../../utils/position.hpp"
 
 #include <deque>
 #include <random>
@@ -12,19 +12,19 @@ private:
     int columns;
     int rows;
 
-    Position food;
+    utils::Position food;
     std::mt19937 rng;
 
 public:
     Ground(int columns = 40, int rows = 30);
-    bool spawnFood(const std::deque<Position>& snakeBody);
+    bool spawnFood(const std::deque<utils::Position>& snakeBody);
 
-    Position getFoodPosition() const;
+    utils::Position getFoodPosition() const;
 
     int getColumns() const;
     int getRows() const;
 
-    bool isInside(Position position) const;
+    bool isInside(utils::Position position) const;
 };
 
 }

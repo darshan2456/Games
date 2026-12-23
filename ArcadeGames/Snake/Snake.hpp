@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Position.hpp"
+#include "../../utils/position.hpp"
 #include <deque>
 
 namespace SnakeGame {
@@ -9,7 +9,7 @@ enum class Direction { UP, DOWN, LEFT, RIGHT };
 
 class Snake {
 private:
-    std::deque<Position> body;
+    std::deque<utils::Position> body;
     Direction direction;
 
 public:
@@ -20,7 +20,7 @@ public:
     bool checkSelfCollision() const;
     void reset();
 
-    const std::deque<Position>& getBody() const;
+    const std::deque<utils::Position>& getBody() const;
 };
 
 }

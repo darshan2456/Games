@@ -1,5 +1,5 @@
 #include "Snake.hpp"
-#include "Position.hpp"
+#include "../../utils/position.hpp"
 #include <cstddef>
 #include <deque>
 
@@ -9,7 +9,7 @@ Snake::Snake() { reset(); }
 
 void Snake::move(bool shouldGrow)
 {
-    Position newhead = body.front();
+    utils::Position newhead = body.front();
 
     switch (direction) {
     case Direction::UP:
@@ -49,11 +49,11 @@ void Snake::changeDirection(Direction newDirection)
 
 bool Snake::checkSelfCollision() const
 {
-    const Position& head = body.front();
+    const utils::Position& head = body.front();
 
     // start from index 1 because 0 index is the head itself
     for (std::size_t i = 1; i < body.size(); i++) {
-        if (head.x == body[i].x && head.y == body[i].y) {
+        if (head == body[i]) {
             return true;
         }
     }
@@ -72,6 +72,6 @@ void Snake::reset()
     direction = Direction::RIGHT;
 }
 
-const std::deque<Position>& Snake::getBody() const { return body; }
+const std::deque<utils::Position>& Snake::getBody() const { return body; }
 
 }
