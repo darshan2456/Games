@@ -29,8 +29,8 @@ bool Ground::spawnFood(const std::deque<utils::Position>& snakeBody)
 
             utils::Position candidate { x, y };
 
-            bool occupied = std::any_of(snakeBody.begin(), snakeBody.end(),
-                [&candidate](const utils::Position& segment) { return segment == candidate; });
+            bool occupied
+                = std::find(snakeBody.begin(), snakeBody.end(), candidate) != snakeBody.end();
 
             if (!occupied) {
                 availableCells.push_back(candidate);

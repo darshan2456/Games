@@ -1,6 +1,6 @@
 #include "Snake.hpp"
 #include "../../utils/position.hpp"
-#include <cstddef>
+#include <algorithm>
 #include <deque>
 
 namespace SnakeGame {
@@ -49,16 +49,8 @@ void Snake::changeDirection(Direction newDirection)
 
 bool Snake::checkSelfCollision() const
 {
-    const utils::Position& head = body.front();
-
-    // start from index 1 because 0 index is the head itself
-    for (std::size_t i = 1; i < body.size(); i++) {
-        if (head == body[i]) {
-            return true;
-        }
-    }
-
-    return false;
+    // skip the first segment because it is the head itself
+    return std::find(body.begin() + 1, body.end(), body.front()) != body.end();
 }
 
 void Snake::reset()

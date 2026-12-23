@@ -1,5 +1,6 @@
 #include "Tetromino.hpp"
 #include "Types.hpp"
+#include <algorithm>
 #include <array>
 
 namespace TetrisGame {

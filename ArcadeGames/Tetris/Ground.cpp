@@ -1,5 +1,6 @@
 #include "Ground.hpp"
 #include "../../utils/position.hpp"
+#include <algorithm>
 #include <array>
 #include <iostream>
 
@@ -49,14 +50,8 @@ int Ground::clearCompletedRows()
 
     for (int row = GRID_HEIGHT - 1; row >= 0; --row) {
 
-        bool complete = true;
-
-        for (int col = 0; col < GRID_WIDTH; ++col) {
-            if (grid[row][col] == 0) {
-                complete = false;
-                break;
-            }
-        }
+        // a row is complete when it has no empty cell
+        bool complete = std::find(grid[row].begin(), grid[row].end(), 0) == grid[row].end();
 
         if (complete) {
             ++clearedRows;

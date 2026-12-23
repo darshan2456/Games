@@ -1,4 +1,5 @@
 #include "Board.hpp"
+#include <algorithm>
 #include <iostream>
 
 namespace ConnectFourGame {
@@ -43,13 +44,8 @@ void Board::display() const
 
 bool Board::isFull() const
 {
-    for (int col = 0; col < 7; col++) {
-        if (grid[0][col] == ' ') {
-            return false;
-        }
-    }
-
-    return true;
+    // the board is full when the top row has no empty cell
+    return std::find(grid[0].begin(), grid[0].end(), ' ') == grid[0].end();
 }
 
 bool Board::dropDisk(int col, char symbol)
