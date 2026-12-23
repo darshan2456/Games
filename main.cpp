@@ -14,7 +14,7 @@ using namespace TetrisGame;
 int main()
 {
 
-    while (1) {
+    while (true) {
 
         int game_choice;
 

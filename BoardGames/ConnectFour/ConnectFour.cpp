@@ -72,7 +72,7 @@ bool ConnectFour::getPlayerNames()
 
 void ConnectFour::playMultiplayer()
 {
-    while (1) {
+    while (true) {
         board.reset();
 
         displayInstructions();

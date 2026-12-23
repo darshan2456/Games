@@ -78,7 +78,7 @@ int Board::countConnected(int row, int col, int dr, int dc) const
     int counter = 0;
     const char symbol = grid[row][col];
 
-    while (1) {
+    while (true) {
         const int nextRow = row + dr;
         const int nextCol = col + dc;
 

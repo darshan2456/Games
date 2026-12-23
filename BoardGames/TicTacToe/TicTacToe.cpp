@@ -51,7 +51,7 @@ void TicTacToe::displayInstructions() const
 bool TicTacToe::getPlayerNames()
 {
     try {
-        while (1) {
+        while (true) {
             const std::string name1
                 = readPlayerName("Enter name of first player (20 chars max, enter 'X' to exit):- ");
             const std::string name2 = readPlayerName(
@@ -75,7 +75,7 @@ bool TicTacToe::getPlayerNames()
 
 bool TicTacToe::playTurn(const BoardGames::Player& curr_player)
 {
-    while (1) {
+    while (true) {
         int choice;
 
         std::cout << curr_player.getName() << "'s turn:- ";
@@ -111,7 +111,7 @@ void TicTacToe::playComputer() { std::cout << "\nComing soon.....\n\n"; }
 
 void TicTacToe::playMultiplayer()
 {
-    while (1) {
+    while (true) {
         board.reset();
         gameover = false;
 
@@ -158,7 +158,7 @@ void TicTacToe::playMultiplayer()
 // main TicTacToe launcher
 void TicTacToe::startGame()
 {
-    while (1) {
+    while (true) {
         int mode;
 
         try {
