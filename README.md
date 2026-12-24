@@ -2,6 +2,8 @@
 
 **Tic-tac-toe**, **Connect Four**, **Snake** and **Tetris** are completely implemented and ready to play. 
 
+Type `help` at any terminal prompt to browse game rules and controls. Enter `-1` in the manual to return to the same prompt without losing your turn.
+
 **Snake**:- 
 
 <img width="880" height="540" alt="Snake" src="https://github.com/user-attachments/assets/84582d0f-743a-4b3a-86a4-0a9f119deb09" />

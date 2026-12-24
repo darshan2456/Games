@@ -2,15 +2,14 @@
 #include <string>
 
 #include "safeInput.hpp"
+#include "readPromptLine.hpp"
 
 int safeInputString(std::string& input, const std::string& prompt, std::size_t max_length)
 {
 
-    std::cout << prompt;
-
     std::string line;
 
-    if (!std::getline(std::cin, line)) {
+    if (!readPromptLine(line, prompt)) {
         return INPUT_EOF_SIGNAL;
     }
 
