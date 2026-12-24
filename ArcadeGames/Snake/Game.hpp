@@ -15,6 +15,7 @@ class Game{
         Snake snake;
 
         bool gameOver;
+        bool shouldExit;
         int score;
 
         double lastMoveTime;
@@ -22,6 +23,7 @@ class Game{
         void handleInput();
         void update();
         void draw();
+        void resetGame();
 
     public:
 
