@@ -125,10 +125,10 @@ void ConnectFour::playMultiplayer(){
                 continue;
             }
 
-            clearScreen();
-            board.display();
-
             char winner = board.checkWin();
+
+            clearScreen();
+            board.display(board.getWinningCells());
 
             if(winner!=' '){
                 std::cout << "\n" << currentplayer.getName() << " won";
