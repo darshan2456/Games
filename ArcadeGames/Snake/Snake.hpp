@@ -17,6 +17,7 @@ class Snake{
     private:
         std::deque<Position> body;
         Direction direction;
+        Direction lastMovedDirection;
     public:
         Snake();
 
