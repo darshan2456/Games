@@ -10,7 +10,7 @@ namespace TicTacToeGame {
 
 TicTacToe::TicTacToe()
     : player1("Player1",'X'), player2("Player2",'O'),
-        bestWins(getHighScore(HIGH_SCORE_FILE)), p1Wins(0), p2Wins(0), gameover(false) {
+        bestWins(getHighScore(GAME_NAME)), p1Wins(0), p2Wins(0), gameover(false) {
 }
 
 void TicTacToe::displayScoreboard() const {
@@ -140,7 +140,7 @@ void TicTacToe::playComputer(){
 }
 
 void TicTacToe::playMultiplayer(){
-    bestWins = getHighScore(HIGH_SCORE_FILE);
+    bestWins = getHighScore(GAME_NAME);
     p1Wins = 0;
     p2Wins = 0;
     while(1){
@@ -173,7 +173,7 @@ void TicTacToe::playMultiplayer(){
             if(board.checkWinner(currentPlayer.getSymbol())){
                 int winnerWins = player1Turn ? ++p1Wins : ++p2Wins;
                 std::cout<<"\n"<<currentPlayer.getName()<<" won!!! (Session wins: "<<winnerWins<<")\n";
-                if(updateHighScore(HIGH_SCORE_FILE, winnerWins)){
+                if(updateHighScore(GAME_NAME, winnerWins)){
                     bestWins = winnerWins;
                     std::cout<<"New All-Time Session Wins Record: "<<bestWins<<"!\n";
                 }

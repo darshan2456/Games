@@ -2,5 +2,5 @@
 
 #include <string>
 
-int getHighScore(const std::string& filePath);
-bool updateHighScore(const std::string& filePath, int newScore);
+int getHighScore(const std::string& gameName);
+bool updateHighScore(const std::string& gameName, int newScore);

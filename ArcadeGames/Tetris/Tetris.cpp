@@ -7,7 +7,7 @@
 namespace TetrisGame {
 
 Tetris::Tetris()
-    : ground(), rng(std::random_device{}()), currentPiece(generatePiece()), gameOver(false), score(0), highScore(getHighScore(HIGH_SCORE_FILE)), lastFallTime(0.0)
+    : ground(), rng(std::random_device{}()), currentPiece(generatePiece()), gameOver(false), score(0), highScore(getHighScore(GAME_NAME)), lastFallTime(0.0)
 {
 }
 
@@ -112,7 +112,7 @@ void Tetris::run(){
 
         draw();
     }
-    updateHighScore(HIGH_SCORE_FILE, score);
+    updateHighScore(GAME_NAME, score);
     CloseWindow();
 }
 

@@ -15,7 +15,7 @@ namespace TicTacToeGame {
             int bestWins;
             int p1Wins;
             int p2Wins;
-            static constexpr const char* HIGH_SCORE_FILE = "BoardGames/TicTacToe/highScore.txt";
+            static constexpr const char* GAME_NAME = "tictactoe";
 
             void displayScoreboard() const;
 

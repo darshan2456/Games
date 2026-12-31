@@ -17,7 +17,7 @@ class Game{
         bool gameOver;
         int score;
         int highScore;
-        static constexpr const char* HIGH_SCORE_FILE = "ArcadeGames/Snake/highScore.txt";
+        static constexpr const char* GAME_NAME = "snake";
 
         double lastMoveTime;
 

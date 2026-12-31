@@ -10,7 +10,7 @@ namespace ConnectFourGame {
 
 ConnectFour::ConnectFour()
     : player1("Player1", 'R'), player2("Player2", 'Y'),
-      bestWins(getHighScore(HIGH_SCORE_FILE)), p1Wins(0), p2Wins(0) {
+      bestWins(getHighScore(GAME_NAME)), p1Wins(0), p2Wins(0) {
 }
 
 void ConnectFour::displayScoreboard() const {
@@ -105,7 +105,7 @@ bool ConnectFour::getPlayerNames() {
 }
 
 void ConnectFour::playMultiplayer(){
-    bestWins = getHighScore(HIGH_SCORE_FILE);
+    bestWins = getHighScore(GAME_NAME);
     p1Wins = 0;
     p2Wins = 0;
     while(1){
@@ -156,7 +156,7 @@ void ConnectFour::playMultiplayer(){
             if(winner!=' '){
                 int winnerWins = player1Turn ? ++p1Wins : ++p2Wins;
                 std::cout << "\n" << currentplayer.getName() << " won (Session wins: " << winnerWins << ")";
-                if(updateHighScore(HIGH_SCORE_FILE, winnerWins)){
+                if(updateHighScore(GAME_NAME, winnerWins)){
                     bestWins = winnerWins;
                     std::cout << "\nNew All-Time Session Wins Record: " << bestWins << "!";
                 }

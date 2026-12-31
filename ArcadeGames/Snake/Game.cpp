@@ -6,7 +6,7 @@
 namespace SnakeGame {
 
 
-Game::Game() : ground(40,30), snake(), gameOver(false), score(0), highScore(getHighScore(HIGH_SCORE_FILE)), lastMoveTime(0.0){
+Game::Game() : ground(40,30), snake(), gameOver(false), score(0), highScore(getHighScore(GAME_NAME)), lastMoveTime(0.0){
     ground.spawnFood(snake.getBody());
 }
 
@@ -24,7 +24,7 @@ void Game::run(){
 
         draw();
     }
-    updateHighScore(HIGH_SCORE_FILE, score);
+    updateHighScore(GAME_NAME, score);
     CloseWindow();
 }
 
@@ -62,7 +62,7 @@ void Game::update(){
     //check whether snake hit a wall
     if(!ground.isInside(head)){
         gameOver=true;
-        updateHighScore(HIGH_SCORE_FILE, score);
+        updateHighScore(GAME_NAME, score);
         return;
     }
 
@@ -92,7 +92,7 @@ void Game::update(){
         gameOver=true;
     }
     if(gameOver){
-        updateHighScore(HIGH_SCORE_FILE, score);
+        updateHighScore(GAME_NAME, score);
     }
 }
 

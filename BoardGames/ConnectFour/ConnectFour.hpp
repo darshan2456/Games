@@ -13,9 +13,9 @@ namespace ConnectFourGame {
             int bestWins;
             int p1Wins;
             int p2Wins;
-            static constexpr const char* HIGH_SCORE_FILE = "BoardGames/ConnectFour/highScore.txt";
+            static constexpr const char* GAME_NAME = "connectfour";
             void displayScoreboard() const;
-            
+
         public:
             ConnectFour();
             void startGame();
