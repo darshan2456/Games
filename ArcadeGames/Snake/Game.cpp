@@ -1,11 +1,12 @@
 #include "Game.hpp"
 #include "raylib.h"
 #include <cstddef>
+#include "../../utils/highScore.hpp"
 
 namespace SnakeGame {
 
 
-Game::Game() : ground(40,30), snake(), gameOver(false), score(0), lastMoveTime(0.0){
+Game::Game() : ground(40,30), snake(), gameOver(false), score(0), highScore(getHighScore(HIGH_SCORE_FILE)), lastMoveTime(0.0){
     ground.spawnFood(snake.getBody());
 }
 
@@ -23,7 +24,7 @@ void Game::run(){
 
         draw();
     }
-
+    updateHighScore(HIGH_SCORE_FILE, score);
     CloseWindow();
 }
 
@@ -61,12 +62,16 @@ void Game::update(){
     //check whether snake hit a wall
     if(!ground.isInside(head)){
         gameOver=true;
+        updateHighScore(HIGH_SCORE_FILE, score);
         return;
     }
 
     //check if snake ate the food
     if(head.x==ground.getFoodPosition().x && head.y==ground.getFoodPosition().y){
         score+=10;
+        if(score > highScore){
+            highScore = score;
+        }
 
         //we pass true to the shouldGrow argument so snake size grows.
         snake.move(true);
@@ -85,6 +90,9 @@ void Game::update(){
     //check for collision of snake with itself
     if(snake.checkSelfCollision()){
         gameOver=true;
+    }
+    if(gameOver){
+        updateHighScore(HIGH_SCORE_FILE, score);
     }
 }
 
@@ -114,6 +122,7 @@ void Game::draw(){
 
 
     DrawText(TextFormat("Score: %d", score), 10, 10, 20, WHITE);
+    DrawText(TextFormat("High Score: %d", highScore), 10, 35, 20, YELLOW);
 
     if(gameOver){
         DrawText("Game Over", 330, 280, 30, RED);

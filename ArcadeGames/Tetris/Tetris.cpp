@@ -2,11 +2,12 @@
 #include "Tetromino.hpp"
 #include <random>
 #include <raylib.h>
+#include "../../utils/highScore.hpp"
 
 namespace TetrisGame {
 
 Tetris::Tetris()
-    : ground(), rng(std::random_device{}()), currentPiece(generatePiece()), gameOver(false), score(0), lastFallTime(0.0)
+    : ground(), rng(std::random_device{}()), currentPiece(generatePiece()), gameOver(false), score(0), highScore(getHighScore(HIGH_SCORE_FILE)), lastFallTime(0.0)
 {
 }
 
@@ -98,7 +99,9 @@ void Tetris::run(){
         //update return true means tetromino locked onto the grid
         if(update()){
             score+=ground.clearCompletedRows()*100;
-
+            if (score > highScore) {
+                highScore = score;
+            }
             currentPiece = generatePiece();
 
             if(!ground.isValidPosition(currentPiece)){
@@ -109,7 +112,7 @@ void Tetris::run(){
 
         draw();
     }
-
+    updateHighScore(HIGH_SCORE_FILE, score);
     CloseWindow();
 }
 
@@ -121,6 +124,7 @@ void Tetris::draw(){
     const auto& grid = ground.getGrid();
 
     DrawText(TextFormat("Score: %d", score), 10, 10, 20, WHITE);
+    DrawText(TextFormat("High Score: %d", highScore), 10, 35, 20, YELLOW);
 
     //main rendering loop
     for (int row = 0; row < GRID_HEIGHT; row++) {
