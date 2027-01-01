@@ -20,7 +20,7 @@ int main() {
         int game_status = safeInputInt(
             game_choice,
             "Welcome to Games by Darshan Mukul Parekh\n"
-            "(At any point, press '-1' to exit that particular stage)\n\n"
+            "Type 'help' at any terminal prompt for rules and controls.\n\n"
             "Press '1' to play Tic Tac Toe\n"
             "Press '2' to play Connect Four\n"
             "Press 3 to play Snake\n"
