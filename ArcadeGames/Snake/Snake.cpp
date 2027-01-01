@@ -34,15 +34,18 @@ void Snake::move(bool shouldGrow){
     if(!shouldGrow){
         body.pop_back();
     }
+
+    lastMovedDirection=direction;
 }
 
 void Snake::changeDirection(Direction newDirection){
 
-    //prevents snake from reversing direction directly
-    if ((direction == Direction::UP && newDirection == Direction::DOWN) ||
-        (direction == Direction::DOWN && newDirection == Direction::UP) ||
-        (direction == Direction::LEFT && newDirection == Direction::RIGHT) ||
-        (direction == Direction::RIGHT && newDirection == Direction::LEFT)) {
+    //compare with the last direction the snake moved, not the last key pressed,
+    //so two quick turns between moves can't reverse it
+    if ((lastMovedDirection == Direction::UP && newDirection == Direction::DOWN) ||
+        (lastMovedDirection == Direction::DOWN && newDirection == Direction::UP) ||
+        (lastMovedDirection == Direction::LEFT && newDirection == Direction::RIGHT) ||
+        (lastMovedDirection == Direction::RIGHT && newDirection == Direction::LEFT)) {
         return;
     }
 
@@ -70,6 +73,7 @@ void Snake::reset(){
     body.push_back({8,10});
 
     direction=Direction::RIGHT;
+    lastMovedDirection=Direction::RIGHT;
 }
 
 const std::deque<Position>& Snake::getBody() const{
