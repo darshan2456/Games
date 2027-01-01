@@ -15,6 +15,7 @@ class Game{
         Snake snake;
 
         bool gameOver;
+        bool shouldExit;
         int score;
         int highScore;
         static constexpr const char* GAME_NAME = "snake";
@@ -24,6 +25,7 @@ class Game{
         void handleInput();
         void update();
         void draw();
+        void resetGame();
 
     public:
 

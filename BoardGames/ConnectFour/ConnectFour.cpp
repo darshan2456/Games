@@ -147,11 +147,11 @@ void ConnectFour::playMultiplayer(){
                 std::cout<< "\nColumn is full. Choose another column\n\n";
                 continue;
             }
-            clearScreen();
-            board.display();
-            displayScoreboard();
-
             char winner = board.checkWin();
+
+            clearScreen();
+            board.display(board.getWinningCells());
+            displayScoreboard();
 
             if(winner!=' '){
                 int winnerWins = player1Turn ? ++p1Wins : ++p2Wins;

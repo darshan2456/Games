@@ -1,5 +1,6 @@
 #include "Board.hpp"
 #include <iostream>
+#include <algorithm>
 
 namespace ConnectFourGame {
 
@@ -18,21 +19,29 @@ void Board::reset(){
 }
 
 
-void Board::display() const {
+void Board::display(const std::vector<std::pair<int, int>>& highlightedCells) const {
 
     std::cout << "\n    0   1   2   3   4   5   6\n";
     std::cout << "  -----------------------------\n";
 
-    for (const auto& row : grid) {
+    for (int row = 0; row < 6; row++) {
         std::cout << "  ";
 
-        for (const auto& cell : row) {
+        for (int col = 0; col < 7; col++) {
+            const char cell = grid[row][col];
+            const bool isHighlighted = std::find(
+                highlightedCells.begin(),
+                highlightedCells.end(),
+                std::make_pair(row, col)
+            ) != highlightedCells.end();
+
+            const char* style = isHighlighted ? "\033[7m" : "";
 
             if (cell == 'R') {
-                std::cout << "| \033[31mO\033[0m ";
+                std::cout << "|\033[31m" << style << " O \033[0m";
             }
             else if (cell == 'Y') {
-                std::cout << "| \033[33mO\033[0m ";
+                std::cout << "|\033[33m" << style << " O \033[0m";
             }
             else {
                 std::cout << "|   ";
@@ -154,6 +163,33 @@ char Board::checkWin() const{
 
 
     return ' ';
+}
+
+std::vector<std::pair<int, int>> Board::getWinningCells() const {
+    std::vector<std::pair<int, int>> cells;
+
+    if (lastPlacedRow == -1 || lastPlacedColumn == -1) {
+        return cells;
+    }
+
+    const std::array<std::pair<int, int>, 4> directions = {{
+        {1, 0}, {0, 1}, {1, 1}, {1, -1}
+    }};
+
+    for (const auto& [dr, dc] : directions) {
+        const int forward = countConnected(lastPlacedRow, lastPlacedColumn, dr, dc);
+        const int backward = countConnected(lastPlacedRow, lastPlacedColumn, -dr, -dc);
+
+        if (1 + forward + backward < 4) {
+            continue;
+        }
+
+        for (int step = -backward; step <= forward; step++) {
+            cells.push_back({lastPlacedRow + step * dr, lastPlacedColumn + step * dc});
+        }
+    }
+
+    return cells;
 }
 
 }
