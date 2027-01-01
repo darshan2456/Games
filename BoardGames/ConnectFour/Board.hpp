@@ -1,6 +1,8 @@
 #pragma once
 
 #include <array>
+#include <utility>
+#include <vector>
 
 namespace  ConnectFourGame {
 
@@ -13,10 +15,11 @@ namespace  ConnectFourGame {
             int countConnected(int row, int col, int dr, int dc) const;
     public:
             Board();
-            void display() const;
+            void display(const std::vector<std::pair<int, int>>& highlightedCells = {}) const;
             bool dropDisk(int col, char symbol);
             bool isFull() const;
             char checkWin() const;
+            std::vector<std::pair<int, int>> getWinningCells() const;
             void reset();
     };
 
