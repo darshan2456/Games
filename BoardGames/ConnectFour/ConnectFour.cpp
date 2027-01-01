@@ -4,11 +4,36 @@
 #include "Player.hpp"
 #include "../../utils/clearScreen.hpp"
 #include "../../utils/safeInput.hpp"
+#include "../../utils/highScore.hpp"
 
 namespace ConnectFourGame {
 
-ConnectFour::ConnectFour(): player1("Player1", 'R'), player2("Player2", 'Y'){
+ConnectFour::ConnectFour()
+    : player1("Player1", 'R'), player2("Player2", 'Y'),
+      bestWins(getHighScore(GAME_NAME)), p1Wins(0), p2Wins(0) {
+}
 
+void ConnectFour::displayScoreboard(const std::string& winnerName, bool isNewRecord) const {
+    int diff = (p1Wins > p2Wins) ? (p1Wins - p2Wins) : (p2Wins - p1Wins);
+
+    std::cout << "\n" << winnerName << " won!\n";
+    if (isNewRecord) {
+        std::cout << "New All-Time Session Wins Record: " << bestWins << "!\n";
+    }
+
+    std::cout << "[Scoreboard] "
+              << player1.getName() << ": " << p1Wins << " | "
+              << player2.getName() << ": " << p2Wins << " | ";
+
+    if (p1Wins > p2Wins) {
+        std::cout << "Lead: " << player1.getName() << " (+" << diff << ")";
+    } else if (p2Wins > p1Wins) {
+        std::cout << "Lead: " << player2.getName() << " (+" << diff << ")";
+    } else {
+        std::cout << "Tied (Diff: 0)";
+    }
+
+    std::cout << " | All-Time Record: " << bestWins << "\n\n";
 }
 
 void ConnectFour::displayInstructions() {
@@ -85,6 +110,9 @@ bool ConnectFour::getPlayerNames() {
 }
 
 void ConnectFour::playMultiplayer(){
+    bestWins = getHighScore(GAME_NAME);
+    p1Wins = 0;
+    p2Wins = 0;
     while(1){
         board.reset();
 
@@ -93,7 +121,6 @@ void ConnectFour::playMultiplayer(){
         if(!getPlayerNames()){
             return;
         }
-
         clearScreen();
         board.display();
 
@@ -124,14 +151,18 @@ void ConnectFour::playMultiplayer(){
                 std::cout<< "\nColumn is full. Choose another column\n\n";
                 continue;
             }
-
             char winner = board.checkWin();
 
             clearScreen();
             board.display(board.getWinningCells());
 
             if(winner!=' '){
-                std::cout << "\n" << currentplayer.getName() << " won";
+                int winnerWins = player1Turn ? ++p1Wins : ++p2Wins;
+                bool isNewRecord = updateHighScore(GAME_NAME, winnerWins);
+                if(isNewRecord){
+                    bestWins = winnerWins;
+                }
+                displayScoreboard(currentplayer.getName(), isNewRecord);
                 gameover=true;
                 break;
             }

@@ -17,6 +17,8 @@ class Game{
         bool gameOver;
         bool shouldExit;
         int score;
+        int highScore;
+        static constexpr const char* GAME_NAME = "snake";
 
         double lastMoveTime;
 

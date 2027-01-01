@@ -3,15 +3,39 @@
 #include "../../utils/clearScreen.hpp"
 #include "../../utils/safeInput.hpp"
 #include "TicTacToe.hpp"
+#include "../../utils/highScore.hpp"
 
 namespace TicTacToeGame {
 
 
-TicTacToe::TicTacToe() : player1("Player1",'X'), player2("Player2",'O'){
-    this->gameover=false;
+TicTacToe::TicTacToe()
+    : player1("Player1",'X'), player2("Player2",'O'),
+        bestWins(getHighScore(GAME_NAME)), p1Wins(0), p2Wins(0), gameover(false) {
+}
+
+void TicTacToe::displayScoreboard(const std::string& winnerName, bool isNewRecord) const {
+    int diff = (p1Wins > p2Wins) ? (p1Wins - p2Wins) : (p2Wins - p1Wins);
+
+    std::cout << "\n" << winnerName << " won!!!\n";
+    if (isNewRecord) {
+        std::cout << "New All-Time Session Wins Record: " << bestWins << "!\n";
+    }
+
+    std::cout << "[Scoreboard] "
+              << player1.getName() << ": " << p1Wins << " | "
+              << player2.getName() << ": " << p2Wins << " | ";
+    if (p1Wins > p2Wins) {
+        std::cout << "Lead: " << player1.getName() << " (+" << diff << ")";
+    } else if (p2Wins > p1Wins) {
+        std::cout << "Lead: " << player2.getName() << " (+" << diff << ")";
+    } else {
+        std::cout << "Tied (Diff: 0)";
+    }
+    std::cout << " | All-Time Record: " << bestWins << "\n\n";
 }
 
 void TicTacToe::displayInstructions() const{
+
     std::cout << "\n===================================\n\n";
     std::cout << "Welcome to tic tac toe multiplayer\n\n";
 
@@ -120,6 +144,9 @@ void TicTacToe::playComputer(){
 }
 
 void TicTacToe::playMultiplayer(){
+    bestWins = getHighScore(GAME_NAME);
+    p1Wins = 0;
+    p2Wins = 0;
     while(1){
         board.reset();
         gameover=false;
@@ -147,7 +174,12 @@ void TicTacToe::playMultiplayer(){
 
             //check whether current player won
             if(board.checkWinner(currentPlayer.getSymbol())){
-                std::cout<<"\n"<<currentPlayer.getName()<<" won!!!\n";
+                int winnerWins = player1Turn ? ++p1Wins : ++p2Wins;
+                bool isNewRecord = updateHighScore(GAME_NAME, winnerWins);
+                if(isNewRecord){
+                    bestWins = winnerWins;
+                }
+                displayScoreboard(currentPlayer.getName(), isNewRecord);
                 gameover=true;
                 break;
             }

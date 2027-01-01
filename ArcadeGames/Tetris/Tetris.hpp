@@ -20,6 +20,8 @@ class Tetris{
 
         bool gameOver;
         int score;
+        int highScore;
+        static constexpr const char* GAME_NAME = "tetris";
 
         double lastFallTime;
 
