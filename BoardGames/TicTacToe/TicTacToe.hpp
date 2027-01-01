@@ -17,7 +17,7 @@ namespace TicTacToeGame {
             int p2Wins;
             static constexpr const char* GAME_NAME = "tictactoe";
 
-            void displayScoreboard() const;
+            void displayScoreboard(const std::string& winnerName, bool isNewRecord) const;
 
             //boolean variable to maintain state of the game
             bool gameover;

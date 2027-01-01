@@ -13,10 +13,15 @@ ConnectFour::ConnectFour()
       bestWins(getHighScore(GAME_NAME)), p1Wins(0), p2Wins(0) {
 }
 
-void ConnectFour::displayScoreboard() const {
+void ConnectFour::displayScoreboard(const std::string& winnerName, bool isNewRecord) const {
     int diff = (p1Wins > p2Wins) ? (p1Wins - p2Wins) : (p2Wins - p1Wins);
 
-    std::cout << "\n[Scoreboard] "
+    std::cout << "\n" << winnerName << " won!\n";
+    if (isNewRecord) {
+        std::cout << "New All-Time Session Wins Record: " << bestWins << "!\n";
+    }
+
+    std::cout << "[Scoreboard] "
               << player1.getName() << ": " << p1Wins << " | "
               << player2.getName() << ": " << p2Wins << " | ";
 
@@ -118,7 +123,6 @@ void ConnectFour::playMultiplayer(){
         }
         clearScreen();
         board.display();
-        displayScoreboard();
 
         bool player1Turn=true;
         bool gameover=false;
@@ -151,15 +155,14 @@ void ConnectFour::playMultiplayer(){
 
             clearScreen();
             board.display(board.getWinningCells());
-            displayScoreboard();
 
             if(winner!=' '){
                 int winnerWins = player1Turn ? ++p1Wins : ++p2Wins;
-                std::cout << "\n" << currentplayer.getName() << " won (Session wins: " << winnerWins << ")";
-                if(updateHighScore(GAME_NAME, winnerWins)){
+                bool isNewRecord = updateHighScore(GAME_NAME, winnerWins);
+                if(isNewRecord){
                     bestWins = winnerWins;
-                    std::cout << "\nNew All-Time Session Wins Record: " << bestWins << "!";
                 }
+                displayScoreboard(currentplayer.getName(), isNewRecord);
                 gameover=true;
                 break;
             }

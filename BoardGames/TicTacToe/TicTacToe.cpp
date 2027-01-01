@@ -13,10 +13,15 @@ TicTacToe::TicTacToe()
         bestWins(getHighScore(GAME_NAME)), p1Wins(0), p2Wins(0), gameover(false) {
 }
 
-void TicTacToe::displayScoreboard() const {
+void TicTacToe::displayScoreboard(const std::string& winnerName, bool isNewRecord) const {
     int diff = (p1Wins > p2Wins) ? (p1Wins - p2Wins) : (p2Wins - p1Wins);
 
-    std::cout << "\n[Scoreboard] "
+    std::cout << "\n" << winnerName << " won!!!\n";
+    if (isNewRecord) {
+        std::cout << "New All-Time Session Wins Record: " << bestWins << "!\n";
+    }
+
+    std::cout << "[Scoreboard] "
               << player1.getName() << ": " << p1Wins << " | "
               << player2.getName() << ": " << p2Wins << " | ";
     if (p1Wins > p2Wins) {
@@ -128,7 +133,6 @@ bool TicTacToe::playTurn(const Player &curr_player){
 
         clearScreen();
         board.display();
-        displayScoreboard();
 
         return true;
     }
@@ -155,7 +159,6 @@ void TicTacToe::playMultiplayer(){
 
         clearScreen();
         board.display();
-        displayScoreboard();
 
         //true=player1's turn
         //false=player2's turn
@@ -172,11 +175,11 @@ void TicTacToe::playMultiplayer(){
             //check whether current player won
             if(board.checkWinner(currentPlayer.getSymbol())){
                 int winnerWins = player1Turn ? ++p1Wins : ++p2Wins;
-                std::cout<<"\n"<<currentPlayer.getName()<<" won!!! (Session wins: "<<winnerWins<<")\n";
-                if(updateHighScore(GAME_NAME, winnerWins)){
+                bool isNewRecord = updateHighScore(GAME_NAME, winnerWins);
+                if(isNewRecord){
                     bestWins = winnerWins;
-                    std::cout<<"New All-Time Session Wins Record: "<<bestWins<<"!\n";
                 }
+                displayScoreboard(currentPlayer.getName(), isNewRecord);
                 gameover=true;
                 break;
             }
